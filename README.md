@@ -1,5 +1,8 @@
 # ChainGuard: BCCA 2026 Camera-Ready Artifact
 
+<!-- After enabling this repo on zenodo.org and publishing the v1.0.0 release, replace ZENODO_DOI below with the assigned DOI. -->
+<!-- [![DOI](https://zenodo.org/badge/DOI/ZENODO_DOI.svg)](https://doi.org/ZENODO_DOI) -->
+
 Reproducible experimental pipeline for **ChainGuard: A Blockchain-Based Immutable Audit Framework for LLM Inference with EU AI Act Compliance** (BCCA 2026, Paper ID `2620975460`).
 
 The script runs the camera-ready evaluation on Ethereum Sepolia:
