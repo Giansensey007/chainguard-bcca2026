@@ -481,7 +481,7 @@ class GPT2Live:
         self.n_params = sum(p.numel() for p in self.m.parameters())
         self.mid = f"gpt2-{self.n_params // 1_000_000}M"
         self.times = []
-        log.info(f"[llm] loaded: {self.n_params:,} params → {self.mid}")
+        log.info(f"[llm] loaded: {self.n_params:,} params as {self.mid}")
 
     def gen(self, prompt: str) -> str:
         t = time.perf_counter()
@@ -1086,7 +1086,7 @@ def fig_forest_effects(effects):
     ax.text(0.51, len(labels) - 0.5, "medium", fontsize=8, color="grey")
     ax.text(0.81, len(labels) - 0.5, "large", fontsize=8, color="grey")
     ax.set_yticks(y); ax.set_yticklabels(labels)
-    ax.set_xlabel("Cohen's d (positive ⇒ ChainGuard slower)")
+    ax.set_xlabel("Cohen's d (positive means ChainGuard slower)")
     ax.set_title("Effect sizes - ChainGuard vs baselines")
     _style(ax)
     _save(fig, FIGS / "fig10_forest_effects.png")
@@ -1340,7 +1340,7 @@ def write_summary(meta, summary, tdr_pct, overall, tdr_ci,
     E.append("5. SIGNIFICANT TRENDS")
     E.append("-" * 80)
     E.append(
-        "* Temporal drift: slope = {slope:.4f} ms/record, R² = {r2:.4f} → "
+        "* Temporal drift: slope = {slope:.4f} ms/record, R² = {r2:.4f}, "
         "{msg}.\n"
         "* Reliability: {ns}/{nt} record commits succeeded across "
         "{nw} 10-record windows during a {mins:.0f}-minute Sepolia run."
@@ -1762,7 +1762,7 @@ def main():
              f"CI=[{summary['gas']['ci_lo']:,.0f}, "
              f"{summary['gas']['ci_hi']:,.0f}]")
     log.info(f"Cost per record (30gw)  : ${summary['usd']['mean']:.4f}")
-    log.info(f"Live base fee (this run): {live_gwei:.3f} gwei → "
+    log.info(f"Live base fee (this run): {live_gwei:.3f} gwei = "
              f"${l2['mainnet_live_usd']:.4f}/rec")
     log.info(f"L2 Arbitrum One         : ${l2['arbitrum_median_usd']:.4f}  "
              f"[{l2['arbitrum_range_usd'][0]:.4f}, "
