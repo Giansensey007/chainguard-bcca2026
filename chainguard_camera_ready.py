@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 """
 ============================================================================
-                    ChainGuard — Camera-Ready Experimental Pipeline
+                    ChainGuard - Camera-Ready Experimental Pipeline
 ============================================================================
 
 This implementation provides the complete experimental pipeline used for the
@@ -115,7 +115,7 @@ of blockchain-anchored tamper detection for high-risk AI systems.
 """
 from __future__ import annotations
 
-# ─── Standard library ────────────────────────────────────────────────────
+# --- Standard library ----------------------------------------------------
 import os
 import sys
 import json
@@ -131,7 +131,7 @@ from pathlib import Path
 from datetime import datetime, timezone
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
-# ─── Third-party ─────────────────────────────────────────────────────────
+# --- Third-party ---------------------------------------------------------
 import numpy as np
 from web3 import Web3
 import solcx
@@ -142,7 +142,7 @@ import openpyxl
 from openpyxl.styles import Font, PatternFill, Alignment
 from openpyxl.utils import get_column_letter
 
-# ─── Configuration ───────────────────────────────────────────────────────
+# --- Configuration -------------------------------------------------------
 SEED               = 20260707
 N_RECORDS          = 100
 N_ATTACKS_PER_TYPE = 500
@@ -164,7 +164,7 @@ OP_R  = (0.05, 0.10, 0.15)
 ZKEVM_R = (0.04, 0.08, 0.12)
 BASE_R  = (0.04, 0.07, 0.11)
 
-# ─── Local I/O base ──────────────────────────────────────────────────────
+# --- Local I/O base ------------------------------------------------------
 BASE = Path(os.path.dirname(os.path.abspath(__file__)))
 OUT  = BASE / "outputs"
 FIGS = OUT / "figures"
@@ -173,13 +173,13 @@ CKPT = DATA / "checkpoints"
 for _d in (OUT, FIGS, DATA, CKPT):
     _d.mkdir(parents=True, exist_ok=True)
 
-# ─── Deterministic RNGs (do NOT mutate global state elsewhere) ──────────
+# --- Deterministic RNGs (do NOT mutate global state elsewhere) ----------
 RNG_PY = random.Random(SEED)
 RNG_NP = np.random.default_rng(SEED)
 random.seed(SEED)
 np.random.seed(SEED)
 
-# ─── Logging: stdout + file ─────────────────────────────────────────────
+# --- Logging: stdout + file ---------------------------------------------
 _log_path = OUT / "experiment.log"
 logging.basicConfig(
     level=logging.INFO,
@@ -191,7 +191,7 @@ logging.basicConfig(
 )
 log = logging.getLogger("chainguard")
 
-# ─── Threat model ─────────────────────────────────────────
+# --- Threat model -----------------------------------------
 THREAT_MODEL = dict(
     adversary           = "CERT-insider",
     capabilities        = [
@@ -207,7 +207,7 @@ THREAT_MODEL = dict(
     attack_focus        = "Storage-tier integrity (Deletion, Modification, Replay, Chain-Regen)",
 )
 
-# ─── Contract source (verbatim) ─────────────────────────────────────────
+# --- Contract source (verbatim) -----------------------------------------
 CONTRACT_SRC = r"""
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.20;
@@ -252,7 +252,7 @@ contract AuditLog {
 }
 """
 
-# ─── Crypto / IPFS helpers ──────────────────────────────────────────────
+# --- Crypto / IPFS helpers ----------------------------------------------
 _B58 = b"123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz"
 
 def _b58(data: bytes) -> str:
@@ -277,7 +277,7 @@ def canon(obj) -> bytes:
     """Deterministic JSON so any auditor gets the same hash."""
     return json.dumps(obj, sort_keys=True, ensure_ascii=False).encode()
 
-# ─── Local IPFS store ────────────────────────────────────────────────────
+# --- Local IPFS store ----------------------------------------------------
 class IPFSStore:
     def __init__(self, d: Path):
         self.d = d
@@ -316,7 +316,7 @@ class IPFSStore:
     def restore(self, cid, obj):
         (self.d / cid).write_bytes(canon(obj))
 
-# ─── Baseline systems ────────────────────────────────────────────────────
+# --- Baseline systems ----------------------------------------------------
 class HashChain:
     def __init__(self):
         self.chain = []
@@ -458,7 +458,7 @@ class SQL:
         self.recs.append(dict(p=p, r=r, ts=ts))
         return ms
 
-# ─── Real GPT-2 (124M params) ────────────────────────────────────────────
+# --- Real GPT-2 (124M params) --------------------------------------------
 class GPT2Live:
     def __init__(self):
         from transformers import GPT2LMHeadModel, GPT2Tokenizer
@@ -494,7 +494,7 @@ class GPT2Live:
         self.times.append((time.perf_counter() - t) * 1000)
         return resp or "[empty]"
 
-# ─── Prompt pool ─────────────────────────────────────────────────────────
+# --- Prompt pool ---------------------------------------------------------
 PROMPTS = [
     "Blockchain technology ensures data integrity by",
     "Large language models deployed in healthcare must",
@@ -533,7 +533,7 @@ PROMPTS = [
     "Blockchain governance frameworks for AI must address",
 ]
 
-# ─── Web3 plumbing ───────────────────────────────────────────────────────
+# --- Web3 plumbing -------------------------------------------------------
 def connect():
     pk = os.getenv("SEPOLIA_PRIVATE_KEY")
     if not pk:
@@ -612,7 +612,7 @@ def commit_record(w3, contract, acct, pk, payload, ipfs: IPFSStore):
         overhead_ms=round(overhead, 4), nonce=nonce,
     )
 
-# ─── Cached verify: zero RPC if `onchain_hash` is supplied ──────────────
+# --- Cached verify: zero RPC if `onchain_hash` is supplied --------------
 def verify_onchain(contract, cg_rec, ipfs: IPFSStore,
                    onchain_hash: str | None = None) -> bool:
     """
@@ -631,7 +631,7 @@ def verify_onchain(contract, cg_rec, ipfs: IPFSStore,
                  ("prompt", "response", "timestamp", "model_id", "session_id")})
     return hashlib.sha256(raw).hexdigest() == onchain_hash
 
-# ─── Statistics utilities (vectorised) ──────────────────────────────────
+# --- Statistics utilities (vectorised) ----------------------------------
 def bootstrap_ci_mean(x, n_boot=10_000, ci=0.95, rng=None):
     """Vectorised percentile bootstrap CI for the mean."""
     rng = rng if rng is not None else RNG_NP
@@ -745,7 +745,7 @@ def compute_temporal(records):
     if r2 < 0.05:
         msg = "no significant drift (R² < 0.05)"
     elif slope > 0 and r2 > 0.5:
-        msg = "rising trend — possible Sepolia congestion back-pressure"
+        msg = "rising trend - possible Sepolia congestion back-pressure"
     else:
         msg = "stable; no meaningful trend"
     return dict(slope=float(slope), intercept=float(intercept),
@@ -761,7 +761,7 @@ def compute_failure_modes(tdr_count, n_attacks, systems, attacks):
                              rate=k / n_attacks, ci_lo=lo, ci_hi=hi))
     return rows
 
-# ─── Attack simulators (fully cached, zero RPC) ─────────────────────────
+# --- Attack simulators (fully cached, zero RPC) -------------------------
 def attack_deletion(rec, ipfs, orig, cached_hash):
     ipfs.delete(rec["ipfs_cid"])
     ok = not verify_onchain(None, rec, ipfs, onchain_hash=cached_hash)
@@ -786,7 +786,7 @@ def attack_replay_cg(rec, chain_fingerprints):
     the payload of a *previously anchored* record as if it were fresh.
     Because ChainGuard maintains a fingerprint set (SHA-256 of canonical
     payload) alongside the on-chain anchors, the resubmission is detected
-    instantly by set-membership — no RPC required.
+    instantly by set-membership - no RPC required.
     """
     p = dict(prompt=rec["prompt"], response=rec["response"],
              timestamp=rec["timestamp"], model_id=rec["model_id"],
@@ -797,7 +797,7 @@ def attack_replay_cg(rec, chain_fingerprints):
 def attack_runner(attack_name, rec, ipfs, orig,
                   cached_hash, cg_fps, hc, ct, ls, sql):
     """
-    Per-attack, per-system detector. Zero-RPC — every check is local.
+    Per-attack, per-system detector. Zero-RPC - every check is local.
     Semantics preserved verbatim from the original paper.
     """
     det = {"ChainGuard": False, "Hash-Chain": False, "CT-Merkle": False,
@@ -805,13 +805,13 @@ def attack_runner(attack_name, rec, ipfs, orig,
 
     if attack_name == "Deletion":
         det["ChainGuard"]  = attack_deletion(rec, ipfs, orig, cached_hash)
-        # baselines: local record still exists → cannot detect external loss
+        # baselines: the local record still exists, so external loss goes unnoticed
         
 
     elif attack_name == "Modification":
         det["ChainGuard"]  = attack_modification(rec, ipfs, orig, cached_hash)
         # baselines: hash chains / CT trees can be locally regenerated by an
-        # insider → no external anchor to compare against → no detection
+        # insider; with no external anchor to compare against, nothing is detected
 
     elif attack_name == "Replay":
         # ChainGuard uses fingerprint-set membership (correct replay semantics)
@@ -830,12 +830,12 @@ def attack_runner(attack_name, rec, ipfs, orig,
         det["CT-Merkle"]   = hashlib.sha256(raw).hexdigest() in ct.fp
         # LogStamping: same fingerprint bookkeeping
         det["LogStamping"] = hashlib.sha256(raw).hexdigest() in ls.fp
-        # SQLite: no cryptographic set → cannot detect replay by design
+        # SQLite: keeps no cryptographic set, so replay is undetectable by design
         det["SQLite"]      = False
 
     elif attack_name == "Chain Regeneration":
         det["ChainGuard"]  = attack_chain_regen(rec, ipfs, orig, cached_hash)
-        # Hash-Chain / CT-Merkle / SQLite: attacker locally regenerates → wins
+        # Hash-Chain / CT-Merkle / SQLite: the attacker regenerates locally and wins
         # LogStamping: protected only inside the last anchored batch
         idx_in_chain = rec["index"]
         win_end = ls.vuln_window_end()
@@ -843,7 +843,7 @@ def attack_runner(attack_name, rec, ipfs, orig,
 
     return det
 
-# ─── Plot helpers (grayscale-safe) ──────────────────────────────────────
+# --- Plot helpers (grayscale-safe) --------------------------------------
 def _save(fig, path: Path):
     plt.tight_layout()
     fig.savefig(path, dpi=200, bbox_inches="tight")
@@ -868,9 +868,9 @@ def fig_architecture():
     ax.set_xlim(0, 12); ax.set_ylim(0, 5); ax.axis("off")
     boxes = [
         (0.5,  "LLM Inference\n(GPT-2 124M)", "Generate response\nto prompt"),
-        (4.0,  "Phase 1 — Commit",            "Canonical JSON\nSHA-256 → on-chain"),
-        (7.5,  "Phase 2 — Store",             "IPFS CIDv0\nbase58(SHA-256)"),
-        (11.0, "Phase 3 — Verify",            "Re-fetch CID\nRecompute hash"),
+        (4.0,  "Phase 1 - Commit",            "Canonical JSON\nSHA-256 → on-chain"),
+        (7.5,  "Phase 2 - Store",             "IPFS CIDv0\nbase58(SHA-256)"),
+        (11.0, "Phase 3 - Verify",            "Re-fetch CID\nRecompute hash"),
     ]
     for x, title, sub in boxes:
         ax.add_patch(plt.Rectangle((x - 1.1, 1.6), 2.2, 1.8,
@@ -883,7 +883,7 @@ def fig_architecture():
         ax.annotate("", xy=(x + 1.4, 2.5), xytext=(x, 2.5),
                     arrowprops=dict(arrowstyle="->", lw=1.4, color="black"))
     ax.text(6.0, 4.4,
-            "ChainGuard three-phase pipeline — anchored to Ethereum, "
+            "ChainGuard three-phase pipeline - anchored to Ethereum, "
             "payloads on IPFS",
             ha="center", fontsize=11, fontweight="bold")
     ax.text(6.0, 0.6,
@@ -898,15 +898,15 @@ def fig_tdr_heatmap(tdr_pct, systems, attacks):
     im = ax.imshow(M, cmap="Greys", aspect="auto", vmin=0, vmax=100)
     for i in range(M.shape[0]):
         for j in range(M.shape[1]):
-            # Colormap is 'Greys' (0 = white → 100 = black), so use white
-            # text on dark cells (≥ 50) and black text on light cells.
+            # Colormap is 'Greys' (0 = white, 100 = black), so use white
+            # text on dark cells (50 and above) and black text on light cells.
             ax.text(j, i, f"{M[i, j]:.1f}", ha="center", va="center",
                     fontsize=10, color="white" if M[i, j] >= 50 else "black")
     ax.set_xticks(np.arange(len(attacks)))
     ax.set_xticklabels(attacks, rotation=20, ha="right")
     ax.set_yticks(np.arange(len(systems)))
     ax.set_yticklabels(systems)
-    ax.set_title(f"Tamper Detection Rate (%) — live Sepolia, "
+    ax.set_title(f"Tamper Detection Rate (%) - live Sepolia, "
                  f"{N_ATTACKS_PER_TYPE} trials / cell")
     cbar = fig.colorbar(im, ax=ax); cbar.set_label("Detection rate (%)")
     _style(ax); cbar.ax.tick_params(labelsize=10)
@@ -947,7 +947,7 @@ def fig_latency_components(records):
                     label="t_confirm", hatch=HATCH_CYCLE[4],
                     edgecolor="black", linewidth=0.4)
     ax.set_xlabel("Record index"); ax.set_ylabel("Latency (ms)")
-    ax.set_title("Per-record latency decomposition — ChainGuard @ live Sepolia")
+    ax.set_title("Per-record latency decomposition - ChainGuard @ live Sepolia")
     ax.legend(loc="upper right", ncol=2, fontsize=9)
     _style(ax)
     _save(fig, FIGS / "fig4_latency_components.png")
@@ -971,7 +971,7 @@ def fig_latency_cdf(records, hc, ct, sql, ls):
     ax.set_xscale("log")
     ax.set_xlabel("Latency (ms, log scale)")
     ax.set_ylabel("Empirical CDF")
-    ax.set_title("Latency CDF — ChainGuard vs baselines (live Sepolia)")
+    ax.set_title("Latency CDF - ChainGuard vs baselines (live Sepolia)")
     ax.legend(loc="lower right", fontsize=10)
     ax.grid(True, which="both", linestyle=":", linewidth=0.5, alpha=0.6)
     _style(ax)
@@ -1022,7 +1022,7 @@ def fig_l2_cost_comparison(l2):
     ax.set_xticks(range(len(labels)))
     ax.set_xticklabels(labels, rotation=15, ha="right", fontsize=9)
     ax.set_ylabel("USD per inference commit")
-    ax.set_title("Cost per record — Layer-1 measured vs Layer-2 projected")
+    ax.set_title("Cost per record - Layer-1 measured vs Layer-2 projected")
     for i, v in enumerate(vals):
         ax.text(i, v + 0.02 * max(vals), f"${v:.2f}",
                 ha="center", fontsize=9, fontweight="bold")
@@ -1063,11 +1063,11 @@ def fig_forest_effects(effects):
     ax.text(0.81, len(labels) - 0.5, "large", fontsize=8, color="grey")
     ax.set_yticks(y); ax.set_yticklabels(labels)
     ax.set_xlabel("Cohen's d (positive ⇒ ChainGuard slower)")
-    ax.set_title("Effect sizes — ChainGuard vs baselines")
+    ax.set_title("Effect sizes - ChainGuard vs baselines")
     _style(ax)
     _save(fig, FIGS / "fig10_forest_effects.png")
 
-# ─── Excel export ────────────────────────────────────────────────────────
+# --- Excel export --------------------------------------------------------
 def _hdr(cell):
     cell.font = Font(bold=True, color="FFFFFF")
     cell.fill = PatternFill("solid", fgColor="404040")
@@ -1130,7 +1130,7 @@ def write_excel(meta, summary, records, tdr_count, tdr_pct, tdr_ci,
     ws.append(["Network/System", "USD per record", "Notes"])
     for c in ws[1]: _hdr(c)
     cost_rows = [
-        ("Ethereum L1 (paper constant — 30 gwei, $2800/ETH)",
+        ("Ethereum L1 (paper constant - 30 gwei, $2800/ETH)",
          round(l2["mainnet_30gwei_usd"], 4), "calibration point"),
         ("Ethereum L1 (live Sepolia base fee)",
          round(l2["mainnet_live_usd"], 4),
@@ -1140,22 +1140,22 @@ def write_excel(meta, summary, records, tdr_count, tdr_pct, tdr_ci,
         ("LogStamping (B=16 amortised)",
          round(l2["mainnet_30gwei_usd"] / BATCH_SIZE, 4),
          f"1 anchor / {BATCH_SIZE} records"),
-        ("Arbitrum One — median",
+        ("Arbitrum One - median",
          round(l2["arbitrum_median_usd"], 4),
          "Galaxy Dencun report (94% cut)"),
-        ("Arbitrum One — low",
+        ("Arbitrum One - low",
          round(l2["arbitrum_range_usd"][0], 4), ""),
-        ("Arbitrum One — high",
+        ("Arbitrum One - high",
          round(l2["arbitrum_range_usd"][1], 4), ""),
-        ("Optimism — median",
+        ("Optimism - median",
          round(l2["optimism_median_usd"], 4), "~10× cut"),
-        ("Optimism — low",
+        ("Optimism - low",
          round(l2["optimism_range_usd"][0], 4), ""),
-        ("Optimism — high",
+        ("Optimism - high",
          round(l2["optimism_range_usd"][1], 4), ""),
-        ("Polygon zkEVM — median",
+        ("Polygon zkEVM - median",
          round(l2["zkevm_median_usd"], 4), ""),
-        ("Base — median",
+        ("Base - median",
          round(l2["base_median_usd"], 4), ""),
     ]
     for r in cost_rows: ws.append(list(r))
@@ -1215,12 +1215,12 @@ def write_excel(meta, summary, records, tdr_count, tdr_pct, tdr_ci,
 
     wb.save(path)
 
-# ─── Summary .txt ────────────────────────────────────────────────────────
+# --- Summary .txt --------------------------------------------------------
 def write_summary(meta, summary, tdr_pct, overall, tdr_ci,
                   effects, l2, temporal, reliability, path: Path):
     E = []
     E.append("=" * 80)
-    E.append("ChainGuard — Camera-Ready Results Summary")
+    E.append("ChainGuard - Camera-Ready Results Summary")
     E.append("=" * 80)
     E.append(f"Generated (UTC): {meta.get('timestamp_utc', '?')}")
     E.append(f"Mode            : {meta.get('mode', '?')}")
@@ -1247,7 +1247,7 @@ def write_summary(meta, summary, tdr_pct, overall, tdr_ci,
         "tail. Synchronous overhead is dominated by block-confirmation "
         "latency (mean {tc:.0f} ms, ~{tc_share:.1f}% of the budget); the "
         "irreducible cryptographic core (SHA-256 + IPFS CID) is only "
-        "{core:.3f} ms — three orders of magnitude below LLM inference."
+        "{core:.3f} ms - three orders of magnitude below LLM inference."
         .format(tdr_ci['cg_chain_regen'][0] * 100,
                 tdr_ci['cg_chain_regen'][1] * 100,
                 batch=BATCH_SIZE,
@@ -1285,7 +1285,7 @@ def write_summary(meta, summary, tdr_pct, overall, tdr_ci,
         "${raw:.4f} to ${amort:.4f}, at the cost of leaving unanchored-tail "
         "records vulnerable.\n"
         "* K6. Baselines without an external anchor detect 0/500 chain-regen.\n"
-        "* K7. SQLite fails 100% of tamper checks — by design.\n"
+        "* K7. SQLite fails 100% of tamper checks - by design.\n"
         .format(core=summary['core_overhead']['mean'],
                 core_sd=summary['core_overhead']['sd'],
                 mainnet=l2['mainnet_30gwei_usd'],
@@ -1355,16 +1355,16 @@ def write_summary(meta, summary, tdr_pct, overall, tdr_ci,
         "* L4. Regulatory scope: EU AI Act Art. 12 only.\n"
         "* L5. Adversary profile assumes the owner key is externally held.\n"
         "* L6. IPFS retention not evaluated (use Arweave / Filecoin in prod).\n"
-        "* L7. LLM output is stored in cleartext — mitigate via ZK inference.\n"
+        "* L7. LLM output is stored in cleartext - mitigate via ZK inference.\n"
     )
     E.append("8. REVIEWER-RELATED OBSERVATIONS (BCCA2026)")
     E.append("-" * 80)
     E.append(
-        "* R1: comparison vs recent frameworks — LogStamping & CT-Merkle "
+        "* R1: comparison vs recent frameworks - LogStamping & CT-Merkle "
         "implemented and evaluated.\n"
-        "* R2: analysis depth — bootstrap + Wilson CIs, Welch t, Cohen's d, "
+        "* R2: analysis depth - bootstrap + Wilson CIs, Welch t, Cohen's d, "
         "L2 sensitivity ranges, skew, kurtosis, reliability, temporal drift.\n"
-        "* R3: threat-model realism — CERT-insider adversary with explicit "
+        "* R3: threat-model realism - CERT-insider adversary with explicit "
         "capabilities / limits documented.\n"
     )
     E.append("9. SUGGESTED RESULTS-SECTION PARAGRAPH")
@@ -1383,7 +1383,7 @@ def write_summary(meta, summary, tdr_pct, overall, tdr_ci,
         calibration point and ${cost_live:.4f}/record at the observed live
         base fee ({live_gw:.3f} gwei). Layer-2 projection places the per-
         record cost at Arbitrum One ${arb:.4f}, Optimism ${op:.4f}, Polygon
-        zkEVM ${zk:.4f}, Base ${base:.4f} — sub-dollar and compatible with
+        zkEVM ${zk:.4f}, Base ${base:.4f} - sub-dollar and compatible with
         production high-risk AI deployments under EU AI Act Art. 12. The
         synchronous overhead is dominated by block-confirmation latency
         (mean {tc:.1f} ms ≈ {share:.1f}% of the end-to-end budget); the
@@ -1415,7 +1415,7 @@ def write_summary(meta, summary, tdr_pct, overall, tdr_ci,
     E.append("=" * 80)
     path.write_text("\n".join(E), encoding="utf-8")
 
-# ─── Checkpoint helpers ─────────────────────────────────────────────────
+# --- Checkpoint helpers -------------------------------------------------
 def _save_ckpt(name, obj):
     p = CKPT / f"{name}.json"
     p.write_text(json.dumps(obj, default=str, indent=2), encoding="utf-8")
@@ -1428,7 +1428,7 @@ def _load_ckpt(name):
         return json.loads(p.read_text(encoding="utf-8"))
     return None
 
-# ─── ETA formatter ──────────────────────────────────────────────────────
+# --- ETA formatter ------------------------------------------------------
 def _eta(done, total, start_t):
     if done <= 0:
         return "…"
@@ -1436,10 +1436,10 @@ def _eta(done, total, start_t):
     rem = el / done * (total - done)
     return f"elapsed {el:6.1f}s  ETA {rem:6.1f}s  ({done}/{total})"
 
-# ─── Main pipeline ───────────────────────────────────────────────────────
+# --- Main pipeline -------------------------------------------------------
 def main():
     log.info("=" * 76)
-    log.info("  ChainGuard LIVE pipeline — Ethereum Sepolia (v4, optimised)")
+    log.info("  ChainGuard LIVE pipeline - Ethereum Sepolia (v4, optimised)")
     log.info("=" * 76)
     log.info(f"  N_RECORDS={N_RECORDS}  N_ATTACKS_PER_TYPE={N_ATTACKS_PER_TYPE}")
     log.info(f"  Outputs directory: {OUT}")
@@ -1456,9 +1456,9 @@ def main():
     ls  = LogStamping(BATCH_SIZE)
     sql = SQL(DATA / "live_sqlite.db")
 
-    # ────────────────────────────────────────────────────────────────
+    # ----------------------------------------------------------------
     # Phase 1: commit N records
-    # ────────────────────────────────────────────────────────────────
+    # ----------------------------------------------------------------
     log.info("")
     log.info(f"[phase 1] committing {N_RECORDS} records to Sepolia…")
     cg_records = []
@@ -1481,7 +1481,7 @@ def main():
                    etherscan_tx=f"https://sepolia.etherscan.io/tx/{rec['tx_hash']}")
         cg_records.append(rec)
         # Use the SAME timestamp for every baseline so their fingerprint
-        # sets match the canonical ChainGuard payload — a prerequisite for
+        # sets match the canonical ChainGuard payload - a prerequisite for
         # replay detection to be scientifically meaningful.
         hc.log(prompt, response, llm.mid, f"s{i}", ts=ts)
         ct.log(prompt, response, llm.mid, f"s{i}", ts=ts)
@@ -1498,10 +1498,10 @@ def main():
                  f"elapsed {el/60:.1f}m ETA {rem/60:.1f}m")
     _save_ckpt("phase1_records", cg_records)
 
-    # ────────────────────────────────────────────────────────────────
+    # ----------------------------------------------------------------
     # Phase 2: verify every record ONCE and cache the on-chain hash.
 
-    # ────────────────────────────────────────────────────────────────
+    # ----------------------------------------------------------------
     log.info("")
     log.info(f"[phase 2] verifying all {N_RECORDS} records on-chain "
              f"(single caching pass)…")
@@ -1522,7 +1522,7 @@ def main():
     _save_ckpt("phase2_cache", onchain_cache)
 
     # Snapshot the ChainGuard fingerprint set (SHA-256 of canonical payload
-    # for each record) — used for the semantically correct Replay attack.
+    # for each record) - used for the semantically correct Replay attack.
     cg_fingerprints = set()
     for r in cg_records:
         raw = canon(dict(prompt=r["prompt"], response=r["response"],
@@ -1530,8 +1530,8 @@ def main():
                          session_id=r["session_id"]))
         cg_fingerprints.add(hashlib.sha256(raw).hexdigest())
 
-    # ────────────────────────────────────────────────────────────────
-    # Phase 3: adversarial trials — fully local, zero RPC.
+    # ----------------------------------------------------------------
+    # Phase 3: adversarial trials - fully local, zero RPC.
     #
     # Design invariant (identical statistical outcome to the old code):
     #   - 4 attacks × 500 trials = 2,000 events
@@ -1540,7 +1540,7 @@ def main():
     #     boolean detection verdict
     #   - Detection semantics are as in the paper; only the plumbing
     #     changed (no RPC, cached on-chain hash, correct replay logic)
-    # ────────────────────────────────────────────────────────────────
+    # ----------------------------------------------------------------
     log.info("")
     log.info(f"[phase 3] adversarial trials "
              f"({N_ATTACKS_PER_TYPE}/attack × 4 attacks = "
@@ -1571,8 +1571,8 @@ def main():
     per_attack_done = {a: 0 for a in ATTACKS}
 
     if N_ATTACK_WORKERS > 1:
-        # Parallel path — safe because attacks mutate the IPFS store only
-        # transiently (tamper→verify→restore) and the store is a plain
+        # Parallel path - safe because attacks mutate the IPFS store only
+        # transiently (tamper, then verify, then restore) and the store is a plain
         # filesystem. To guarantee that no two workers touch the SAME record
         # simultaneously we serialise attacks per target index.
         # Simplest safe design: submit per-attack-type batches so that the
@@ -1598,7 +1598,7 @@ def main():
                          f"elapsed {el:6.1f}s  ETA {rem:6.1f}s  "
                          f"({done}/{total_events})")
     else:
-        # Sequential path — deterministic, one line every LOG_EVERY events.
+        # Sequential path - deterministic, one line every LOG_EVERY events.
         LOG_EVERY = 50    # granular so the user can see it moving
         for trial in range(N_ATTACKS_PER_TYPE):
             for a_i in range(len(ATTACKS)):
@@ -1624,9 +1624,9 @@ def main():
                for s in SYSTEMS}
     _save_ckpt("phase3_tdr", tdr)
 
-    # ────────────────────────────────────────────────────────────────
+    # ----------------------------------------------------------------
     # Phase 4: statistics
-    # ────────────────────────────────────────────────────────────────
+    # ----------------------------------------------------------------
     log.info("")
     log.info("[phase 4] statistics")
     overheads = [r["overhead_ms"] for r in cg_records]
@@ -1692,9 +1692,9 @@ def main():
         sepolia_key_env_used="SEPOLIA_PRIVATE_KEY",
     )
 
-    # ────────────────────────────────────────────────────────────────
+    # ----------------------------------------------------------------
     # Phase 5: emit artefacts
-    # ────────────────────────────────────────────────────────────────
+    # ----------------------------------------------------------------
     log.info("")
     log.info("[phase 5] emitting artefacts…")
 
@@ -1768,11 +1768,11 @@ def main():
                   effects, l2, temporal, reliability,
                   OUT / "chainguard_summary.txt")
 
-    # ── Final banner ──
+    # -- Final banner --
     total_time = time.time() - t_start_global
     log.info("")
     log.info("=" * 76)
-    log.info(f"LIVE SEPOLIA RESULTS — written to: {OUT}")
+    log.info(f"LIVE SEPOLIA RESULTS - written to: {OUT}")
     log.info("=" * 76)
     log.info(f"Wall-clock time         : {total_time/60:.1f} min")
     log.info(f"Contract address        : {addr}")
@@ -1839,6 +1839,6 @@ if __name__ == "__main__":
     try:
         main()
     except Exception:
-        log.error("FATAL — unhandled exception during pipeline:")
+        log.error("FATAL - unhandled exception during pipeline:")
         log.error(traceback.format_exc())
         raise

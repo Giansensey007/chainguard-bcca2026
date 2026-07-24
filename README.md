@@ -1,4 +1,4 @@
-# ChainGuard — BCCA 2026 Camera-Ready Artifact
+# ChainGuard: BCCA 2026 Camera-Ready Artifact
 
 Reproducible experimental pipeline for **ChainGuard: A Blockchain-Based Immutable Audit Framework for LLM Inference with EU AI Act Compliance** (BCCA 2026, Paper ID `2620975460`).
 
@@ -40,4 +40,4 @@ Artefacts are written under `outputs/` (gitignored).
 
 ## License
 
-MIT — see [LICENSE](LICENSE).
+MIT, see [LICENSE](LICENSE).
