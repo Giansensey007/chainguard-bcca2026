@@ -1,0 +1,5 @@
+numpy
+web3
+py-solc-x
+matplotlib
+openpyxl

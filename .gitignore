@@ -1,0 +1,12 @@
+.DS_Store
+.env
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+outputs/
+*.log
+.idea/
+.vscode/
+chainguard_camera_ready_final v2.py
