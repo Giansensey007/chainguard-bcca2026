@@ -40,4 +40,4 @@ Artefacts are written under `outputs/` (gitignored).
 
 ## License
 
-MIT (camera-ready research artifact).
+MIT — see [LICENSE](LICENSE).
