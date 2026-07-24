@@ -1,0 +1,1 @@
+{"model_id": "gpt2-124M", "prompt": "Gas optimisation in Solidity contracts is achieved by", "response": "an in-memory cache (SLC) and a non-volatile memory (NV) cache. The SLC cache is a contiguous, self-contained, and non-volatile copy of a contiguous, non-volatile copy of the", "session_id": "s53", "timestamp": 1784298633.2912676}

@@ -1,0 +1,9 @@
+System,USD,Lower,Upper,Note
+Ethereum mainnet (30 gwei),8.8374,,,paper constant
+Ethereum mainnet (live gwei),0.3100,,,live base fee 1.052 gwei
+Ethereum mainnet (100 gwei stress),29.4580,,,stress
+LogStamping B=16,0.5523,,,1 anchor / 16 records
+Arbitrum One,0.5302,0.2651,0.8837,94% median fee cut (Dencun)
+Optimism,0.8837,0.4419,1.3256,~10× L1 cut
+Polygon zkEVM,0.7070,0.3535,1.0605,
+Base,0.6186,0.3535,0.9721,

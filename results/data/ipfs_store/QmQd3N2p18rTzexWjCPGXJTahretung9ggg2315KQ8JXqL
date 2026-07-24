@@ -1,0 +1,1 @@
+{"model_id": "gpt2-124M", "prompt": "On-chain access control prevents unauthorised writes by", "response": "default. If you need to do this, you can use a simple \"write-fail\" that takes two arguments:\n\n( define-record record-id ) ( setq record-id record-id ) ( if ( eq record-", "session_id": "s70", "timestamp": 1784298897.4887812}

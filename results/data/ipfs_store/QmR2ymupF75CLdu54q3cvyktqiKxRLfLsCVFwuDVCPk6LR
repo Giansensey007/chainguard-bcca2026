@@ -1,0 +1,1 @@
+{"model_id": "gpt2-124M", "prompt": "Model versioning recorded on-chain allows", "response": "users to use any of its features with their existing version. Additionally, there are currently three different ways to install the package:\n\nFrom the command line:\n\n$ mkdir package\n\nFrom the console:", "session_id": "s79", "timestamp": 1784279319.0253868}

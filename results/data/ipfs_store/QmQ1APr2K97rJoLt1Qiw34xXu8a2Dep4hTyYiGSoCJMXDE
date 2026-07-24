@@ -1,0 +1,1 @@
+{"model_id": "gpt2-124M", "prompt": "The NIST AI Risk Management Framework defines traceability as", "response": "the fact that data is stored on a physical disk on the network. This data is not \"all\" but represents a small part of the network. Data can be represented as a series of blocks, with the blocks being ", "session_id": "s7", "timestamp": 1784117263.520681}

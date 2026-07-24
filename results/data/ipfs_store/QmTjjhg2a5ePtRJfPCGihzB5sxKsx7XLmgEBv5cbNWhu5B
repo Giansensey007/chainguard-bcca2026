@@ -1,0 +1,1 @@
+{"model_id": "gpt2-124M", "prompt": "Gas optimisation in Solidity contracts is achieved by", "response": "using a combination of multiple methods of optimisation and a distributed pool of all contracts that can be included in the contract.\n\nAll of the contracts must have a minimum number of outputs of 1 f", "session_id": "s21", "timestamp": 1784117430.2362983}

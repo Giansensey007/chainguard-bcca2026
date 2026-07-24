@@ -1,0 +1,32 @@
+{
+  "ChainGuard": {
+    "Deletion": 500,
+    "Modification": 500,
+    "Replay": 500,
+    "Chain Regeneration": 500
+  },
+  "Hash-Chain": {
+    "Deletion": 0,
+    "Modification": 0,
+    "Replay": 72,
+    "Chain Regeneration": 0
+  },
+  "CT-Merkle": {
+    "Deletion": 0,
+    "Modification": 0,
+    "Replay": 72,
+    "Chain Regeneration": 0
+  },
+  "SQLite": {
+    "Deletion": 0,
+    "Modification": 0,
+    "Replay": 0,
+    "Chain Regeneration": 0
+  },
+  "LogStamping": {
+    "Deletion": 0,
+    "Modification": 0,
+    "Replay": 72,
+    "Chain Regeneration": 483
+  }
+}

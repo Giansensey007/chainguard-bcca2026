@@ -1,0 +1,1 @@
+{"model_id": "gpt2-124M", "prompt": "Bias detection in LLMs requires audit logs that", "response": "show how much each of the classes in the LLMs is being used for. This will make it easy to see how the applications have changed over time. To do this, simply run:\n\ncd ~/Library/Application Support/Mi", "session_id": "s81", "timestamp": 1784118199.090975}

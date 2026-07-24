@@ -1,0 +1,1 @@
+{"model_id": "gpt2-124M", "prompt": "Bias detection in LLMs requires audit logs that", "response": "include the entire log of every invocation. The audit logs are also available at the frontend:\n\nhttps://github.com/fritzkeller/ffi\n\nIn addition to this, the FIFO/LILR project", "session_id": "s93", "timestamp": 1784299257.9956927}

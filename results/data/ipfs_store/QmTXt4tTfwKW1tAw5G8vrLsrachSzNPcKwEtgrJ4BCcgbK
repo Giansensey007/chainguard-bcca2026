@@ -1,0 +1,1 @@
+{"model_id": "gpt2-124M", "prompt": "Bias detection in LLMs requires audit logs that", "response": "specify how many times the CPU has been running under the load.\n\nIn other words, if you have two CPUs running at the same time, you are seeing a lot of CPU utilization and not all of it is going to be", "session_id": "s82", "timestamp": 1784279376.7417052}

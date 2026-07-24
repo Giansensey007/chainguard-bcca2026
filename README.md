@@ -34,6 +34,16 @@ python chainguard.py
 
 Artefacts are written under `outputs/` (gitignored).
 
+## Results
+
+The camera-ready run is archived under `results/`:
+
+- `chainguard_summary.txt`: full results summary
+- `chainguard_results.xlsx`: multi-sheet workbook (TDR, latency, gas, L2 costs, statistics)
+- `experiment.log`: complete run log
+- `figures/`: all paper figures (PDF and PNG)
+- `data/`: raw records, checkpoints, verification cache, and the local IPFS store
+
 ## Determinism
 
 `SEED = 20260707` fixes randomised attack selection for reproducible adversarial evaluation after the live anchoring phase.

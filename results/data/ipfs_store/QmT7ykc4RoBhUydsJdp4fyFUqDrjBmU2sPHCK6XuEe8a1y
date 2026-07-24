@@ -1,0 +1,1 @@
+{"model_id": "gpt2-124M", "prompt": "Gas optimisation in Solidity contracts is achieved by", "response": "adding a contract's parameters to its inputs and outputs, and adding a set of values to its outputs. The function parameters of contracts are then passed in the form of a contract_init function, which", "session_id": "s17", "timestamp": 1784277924.834355}

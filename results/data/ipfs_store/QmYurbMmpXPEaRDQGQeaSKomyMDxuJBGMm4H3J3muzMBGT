@@ -1,0 +1,1 @@
+{"model_id": "gpt2-124M", "prompt": "Gas optimisation in Solidity contracts is achieved by", "response": "a system that is very small and does not include the cost of the new contract. The cost of the contract is not fixed at the time of signing, nor is it ever fixed.\n\nThe cost of a contract is fixed by a", "session_id": "s53", "timestamp": 1784117838.7813175}

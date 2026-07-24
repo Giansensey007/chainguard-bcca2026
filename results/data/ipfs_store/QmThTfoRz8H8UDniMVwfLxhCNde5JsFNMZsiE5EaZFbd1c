@@ -1,0 +1,1 @@
+{"model_id": "gpt2-124M", "prompt": "Bias detection in LLMs requires audit logs that", "response": "are logically readable. LLMs can also be audited by using the system audit module.\n\nAs described earlier, the LLVM module has the following information:\n\nThe LLVM module uses an ELF tree as a represen", "session_id": "s81", "timestamp": 1784299053.5595615}

@@ -1,0 +1,1 @@
+{"model_id": "gpt2-124M", "prompt": "Gas optimisation in Solidity contracts is achieved by", "response": "using a simple set of properties, such as the length of a property, the number of valid values, the number of invalid values, the number of new valid values, and the number of valid values of the cont", "session_id": "s0", "timestamp": 1784117146.0046146}

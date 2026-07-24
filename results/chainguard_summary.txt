@@ -1,0 +1,97 @@
+================================================================================
+ChainGuard — Camera-Ready Results Summary
+================================================================================
+Generated (UTC): 2026-07-17 14:43:32
+Mode            : LIVE_SEPOLIA
+Wallet          : 0x67a402B8E29b9778992C92fdbacc176DF529899C
+Contract        : 0xC71AA34BFd3052C1229C7520404d8aD1CAfdbD60
+Deploy gas      : 752560
+N records       : 100
+N attacks/type  : 500
+Gas price (paper constant) : 30 gwei
+ETH/USD (paper constant)   : $2800
+Chain ID        : 11155111
+Total wall-clock: 31.5 min
+
+1. EXECUTIVE SUMMARY
+--------------------------------------------------------------------------------
+ChainGuard achieves a 100% tamper-detection rate over 2,000 live adversarial trials on the Ethereum Sepolia network, with a Wilson 95% credible interval of [99.24, 100.00]% for the chain-regeneration attack class. Baselines without an external anchor (Hash-Chain, CT-Merkle, SQLite) fail to detect chain-regeneration (Wilson CI [0.00, 0.76]%). LogStamping's B=16 batching protects only the most recent anchored window and therefore fails on the unanchored tail. Synchronous overhead is dominated by block-confirmation latency (mean 7799 ms, ~95.6% of the budget); the irreducible cryptographic core (SHA-256 + IPFS CID) is only 2.250 ms — three orders of magnitude below LLM inference.
+
+2. SUMMARY OF ALL ANALYSES PERFORMED
+--------------------------------------------------------------------------------
+* Descriptive : latency / gas / USD, percentiles, skew, kurtosis, IQR, bootstrap 95% CIs.
+* Comparative : ChainGuard vs Hash-Chain / CT-Merkle / LogStamping / SQLite on latency and detection rate.
+* TDR         : 5 systems × 4 attacks × 500 trials = 10,000 detection outcomes.
+* Statistical : Wilson 95% CIs (binomial), Welch t-test, Cohen's d.
+* Temporal    : slope + R² of t_confirm vs record index.
+* Reliability : sliding 10-record success/fail count.
+* Cost        : L1 (30/live/100 gwei) + L2 (Arb / OP / zkEVM / Base).
+* Threat model: CERT-insider profile explicitly formalised.
+
+3. KEY FINDINGS
+--------------------------------------------------------------------------------
+* K1. ChainGuard TDR = 100% for all 4 attack classes.
+* K2. Cryptographic core overhead = 2.250 ± 0.320 ms.
+* K3. L1 gas at 30 gwei = $8.8374/record; at the observed live base fee of 1.052 gwei = $0.3100/record.
+* K4. L2 median cost: Arb $0.5302, OP $0.8837, zkEVM $0.7070, Base $0.6186.
+* K5. LogStamping (B=16) reduces per-record cost from $8.8374 to $0.5523, at the cost of leaving unanchored-tail records vulnerable.
+* K6. Baselines without an external anchor detect 0/500 chain-regen.
+* K7. SQLite fails 100% of tamper checks — by design.
+
+4. STATISTICAL INTERPRETATIONS
+--------------------------------------------------------------------------------
+Welch t-test (ChainGuard vs Hash-Chain): t = 15.18, dof = 99.0; Cohen's d = 2.15 (large effect). The Hash-Chain baseline mean = 0.136 ms omits block-confirmation latency, so the effect size is structurally conservative against ChainGuard.
+
+5. SIGNIFICANT TRENDS
+--------------------------------------------------------------------------------
+* Temporal drift: slope = -41.7993 ms/record, R² = 0.0511 → stable; no meaningful trend.
+* Reliability: 100/100 record commits succeeded across 10 10-record windows during a 32-minute Sepolia run.
+
+6. PERFORMANCE OBSERVATIONS
+--------------------------------------------------------------------------------
+* Deploy gas: 752,560
+* Mean commit gas: 105,207 (95% CI [105,035, 105,550]).
+* ChainGuard end-to-end: 8155.2 ms (95% CI [7126.3, 9188.0]).
+* GPT-2 124M inference: 9137.0 ms.
+
+7. LIMITATIONS OBSERVED DURING ANALYSIS
+--------------------------------------------------------------------------------
+* L1. GPT-2 124M is a small CPU model; larger production models would dominate the end-to-end budget even more.
+* L2. IPFS is local; a networked node adds 50–200 ms.
+* L3. Sepolia is a testnet; mainnet dynamics differ.
+* L4. Regulatory scope: EU AI Act Art. 12 only.
+* L5. Adversary profile assumes the owner key is externally held.
+* L6. IPFS retention not evaluated (use Arweave / Filecoin in prod).
+* L7. LLM output is stored in cleartext — mitigate via ZK inference.
+
+8. REVIEWER-RELATED OBSERVATIONS (BCCA2026)
+--------------------------------------------------------------------------------
+* R1: comparison vs recent frameworks — LogStamping & CT-Merkle implemented and evaluated.
+* R2: analysis depth — bootstrap + Wilson CIs, Welch t, Cohen's d, L2 sensitivity ranges, skew, kurtosis, reliability, temporal drift.
+* R3: threat-model realism — CERT-insider adversary with explicit capabilities / limits documented.
+
+9. SUGGESTED RESULTS-SECTION PARAGRAPH
+--------------------------------------------------------------------------------
+The live Sepolia evaluation commits N = 100 inference records
+through a freshly-deployed AuditLog contract at 0xC71AA34BFd3052C1229C7520404d8aD1CAfdbD60, verified
+by an independent auditor process (100/100 pass). Over 2,000
+adversarial trials, ChainGuard achieves a 100% tamper-detection rate
+(Wilson 95% CI [99.24, 100.00]% for chain-regeneration).
+Anchorless baselines (Hash-Chain, CT-Merkle, SQLite) detect 0/500
+chain-regeneration events (structural Wilson CI [0.00, 0.76]%);
+LogStamping (B = 16) protects only records within a completed
+anchor window. Mean gas is 105,207 (95% CI [105,035, 105,550]),
+equal to $8.8374/record at the 30 gwei / $2,800 ETH
+calibration point and $0.3100/record at the observed live
+base fee (1.052 gwei). Layer-2 projection places the per-
+record cost at Arbitrum One $0.5302, Optimism $0.8837, Polygon
+zkEVM $0.7070, Base $0.6186 — sub-dollar and compatible with
+production high-risk AI deployments under EU AI Act Art. 12. The
+synchronous overhead is dominated by block-confirmation latency
+(mean 7799.4 ms ≈ 95.6% of the end-to-end budget); the
+irreducible cryptographic core is only 2.250 ± 0.320 ms,
+three orders of magnitude below GPT-2-class inference time.
+
+================================================================================
+End of summary.
+================================================================================

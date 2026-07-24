@@ -1,0 +1,1 @@
+{"model_id": "gpt2-124M", "prompt": "Gas optimisation in Solidity contracts is achieved by", "response": "applying a contract-based system which allows the miner to add a second contract and a third contract without having to be explicitly signed. It is very useful for any single-player game, as it provid", "session_id": "s0", "timestamp": 1784297588.2664149}

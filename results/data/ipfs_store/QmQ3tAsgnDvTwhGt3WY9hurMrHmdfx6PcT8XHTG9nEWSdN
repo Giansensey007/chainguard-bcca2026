@@ -1,0 +1,1 @@
+{"model_id": "gpt2-124M", "prompt": "On-chain access control prevents unauthorised writes by", "response": "any user of the system\n\nIf you run a program in a virtual machine without any permissions, you are able to bypass the on-chain access control by running the program on an external storage device with ", "session_id": "s70", "timestamp": 1784118068.394052}

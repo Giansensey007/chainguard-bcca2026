@@ -1,0 +1,1 @@
+{"model_id": "gpt2-124M", "prompt": "Bias detection in LLMs requires audit logs that", "response": "have been set in the context of the LLVM compiler. There are two ways of getting an audit log that can be used to determine whether an executable is allowed to run.\n\nFirst, if an LLVM compiler is allo", "session_id": "s82", "timestamp": 1784118212.073663}

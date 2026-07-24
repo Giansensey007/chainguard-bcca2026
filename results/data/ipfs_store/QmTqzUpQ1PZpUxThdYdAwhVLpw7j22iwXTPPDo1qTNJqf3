@@ -1,0 +1,1 @@
+{"model_id": "gpt2-124M", "prompt": "Gas optimisation in Solidity contracts is achieved by", "response": "placing it in the following conditions:\n\nIt is not necessary to build contracts that are not contract optimised, as these contracts can be executed as a single function.\n\nIt can be executed on the con", "session_id": "s17", "timestamp": 1784117382.119143}

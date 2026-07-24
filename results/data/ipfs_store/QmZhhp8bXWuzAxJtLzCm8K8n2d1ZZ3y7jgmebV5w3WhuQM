@@ -1,0 +1,1 @@
+{"model_id": "gpt2-124M", "prompt": "Gas optimisation in Solidity contracts is achieved by", "response": "using the EPROMI-2 contract.\n\nIt is assumed that each contract is valid for 20 years, meaning that every contract will be valid for up to three years.\n\nIn Solidity contracts, contracts are defined as ", "session_id": "s19", "timestamp": 1784277949.836325}

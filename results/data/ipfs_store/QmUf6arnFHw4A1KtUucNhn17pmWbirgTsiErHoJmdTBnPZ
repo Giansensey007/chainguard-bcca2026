@@ -1,0 +1,1 @@
+{"model_id": "gpt2-124M", "prompt": "Bias detection in LLMs requires audit logs that", "response": "can be examined from other programs and other tools. One way to avoid such problems is to avoid creating a separate log file that will not contain these audit logs.\n\nThere is no clear solution, but on", "session_id": "s81", "timestamp": 1784279353.4765778}

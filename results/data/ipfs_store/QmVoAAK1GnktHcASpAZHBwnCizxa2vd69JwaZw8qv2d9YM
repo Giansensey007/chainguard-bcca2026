@@ -1,0 +1,1 @@
+{"model_id": "gpt2-124M", "prompt": "Gas optimisation in Solidity contracts is achieved by", "response": "using the 'Solidity codebase' as an example. To use Solidity, you can create your contracts and use the contract API: contract Solidity { const Contract<uint8> getContractContract( const Contract<uint", "session_id": "s19", "timestamp": 1784117407.249406}

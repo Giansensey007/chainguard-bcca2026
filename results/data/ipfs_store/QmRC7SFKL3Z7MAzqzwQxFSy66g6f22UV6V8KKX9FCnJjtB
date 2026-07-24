@@ -1,0 +1,1 @@
+{"model_id": "gpt2-124M", "prompt": "Large language models deployed in healthcare must", "response": "be integrated with the clinical data, and then validated on a clinical basis.\n\nThe data is presented on a case-by-case basis. The data are compiled based on the medical records of patients.\n\nThe data ", "session_id": "s87", "timestamp": 1784118296.6757195}

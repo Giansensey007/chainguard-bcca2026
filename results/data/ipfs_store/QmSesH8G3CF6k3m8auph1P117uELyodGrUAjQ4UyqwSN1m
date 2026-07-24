@@ -1,0 +1,1 @@
+{"model_id": "gpt2-124M", "prompt": "Gas optimisation in Solidity contracts is achieved by", "response": "using a series of different approaches:\n\nIn the first step, the contract can be optimised using a standard contract model. This is the simplest way of doing it but it is not the most efficient. In the", "session_id": "s80", "timestamp": 1784299042.1423423}

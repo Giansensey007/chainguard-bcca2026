@@ -1,0 +1,1 @@
+{"model_id": "gpt2-124M", "prompt": "The IPFS content identifier is derived from", "response": "the IPFS-based identifier used to create the service and the IPFS metadata associated with the service.\n\nBy default, IPFS content identifiers are used by the following services:\n\nHTTP client\n\nWeb serv", "session_id": "s90", "timestamp": 1784299221.0884895}

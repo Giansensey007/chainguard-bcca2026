@@ -1,0 +1,1 @@
+{"model_id": "gpt2-124M", "prompt": "Large language models deployed in healthcare must", "response": "be tested in each of the four clinical areas before they can be deployed in the other three. This means that the initial test procedures, such as a CT scan, blood test and urine test, must be repeated", "session_id": "s6", "timestamp": 1784277693.8209753}

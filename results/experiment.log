@@ -1,0 +1,223 @@
+2026-07-17 17:12:02,496 | INFO    | ============================================================================
+2026-07-17 17:12:02,498 | INFO    |   ChainGuard LIVE pipeline — Ethereum Sepolia (v4, optimised)
+2026-07-17 17:12:02,498 | INFO    | ============================================================================
+2026-07-17 17:12:02,499 | INFO    |   N_RECORDS=100  N_ATTACKS_PER_TYPE=500
+2026-07-17 17:12:02,499 | INFO    |   Outputs directory: c:\Users\Admin\OneDrive\Documents\Chainguard BCCA2026 Conference Paper\outputs
+2026-07-17 17:12:04,717 | INFO    | [chain] connected. addr=0x67a402B8E29b9778992C92fdbacc176DF529899C balance=9.9710 ETH gas_price=1.049 gwei
+2026-07-17 17:12:04,720 | INFO    | [chain] compiling AuditLog.sol (solc 0.8.20)…
+2026-07-17 17:12:04,726 | INFO    | Using solc version 0.8.20
+2026-07-17 17:12:05,032 | INFO    | [chain] deploying AuditLog…
+2026-07-17 17:12:05,361 | INFO    | [chain] deploy tx = 42920cdb99bbd2618e094dde870d7418a93ff54ab6c8a7a4fdbb5e464d72fb0f
+2026-07-17 17:12:12,753 | INFO    | [chain] deployed at 0xC71AA34BFd3052C1229C7520404d8aD1CAfdbD60 gas=752560 block=11292279
+2026-07-17 17:12:52,650 | INFO    | [llm] loading gpt2 (124M) from HuggingFace…
+2026-07-17 17:12:54,251 | INFO    | HTTP Request: HEAD https://huggingface.co/gpt2/resolve/main/tokenizer_config.json "HTTP/1.1 200 OK"
+2026-07-17 17:12:54,253 | WARNING | Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+2026-07-17 17:12:54,514 | INFO    | HTTP Request: GET https://huggingface.co/api/models/gpt2/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 307 Temporary Redirect"
+2026-07-17 17:12:54,761 | INFO    | HTTP Request: GET https://huggingface.co/api/models/openai-community/gpt2/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+2026-07-17 17:12:55,008 | INFO    | HTTP Request: GET https://huggingface.co/api/models/gpt2/tree/main?recursive=true&expand=false "HTTP/1.1 307 Temporary Redirect"
+2026-07-17 17:12:55,258 | INFO    | HTTP Request: GET https://huggingface.co/api/models/openai-community/gpt2/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+2026-07-17 17:12:56,691 | INFO    | HTTP Request: HEAD https://huggingface.co/gpt2/resolve/main/config.json "HTTP/1.1 200 OK"
+2026-07-17 17:12:56,950 | INFO    | HTTP Request: HEAD https://huggingface.co/gpt2/resolve/main/model.safetensors "HTTP/1.1 302 Found"
+2026-07-17 17:12:58,137 | INFO    | HTTP Request: HEAD https://huggingface.co/gpt2/resolve/main/generation_config.json "HTTP/1.1 200 OK"
+2026-07-17 17:12:58,155 | INFO    | [llm] loaded: 124,439,808 params → gpt2-124M
+2026-07-17 17:12:58,189 | INFO    | 
+2026-07-17 17:12:58,192 | INFO    | [phase 1] committing 100 records to Sepolia…
+2026-07-17 17:13:13,813 | INFO    |   [  1/100] gas=122138  overhead= 5056.4ms  t_confirm=  4717ms  block=11292284  | elapsed 0.3m ETA 25.8m
+2026-07-17 17:13:36,584 | INFO    |   [  2/100] gas=105038  overhead=12943.5ms  t_confirm= 12572ms  block=11292286  | elapsed 0.6m ETA 31.4m
+2026-07-17 17:14:01,427 | INFO    |   [  3/100] gas=105038  overhead=13669.7ms  t_confirm= 13334ms  block=11292288  | elapsed 1.1m ETA 34.1m
+2026-07-17 17:14:25,512 | INFO    |   [  4/100] gas=105038  overhead=13973.5ms  t_confirm= 13636ms  block=11292290  | elapsed 1.5m ETA 34.9m
+2026-07-17 17:14:37,690 | INFO    |   [  5/100] gas=105038  overhead= 2263.9ms  t_confirm=  1915ms  block=11292291  | elapsed 1.7m ETA 31.5m
+2026-07-17 17:15:00,540 | INFO    |   [  6/100] gas=105038  overhead=11626.9ms  t_confirm= 11291ms  block=11292293  | elapsed 2.0m ETA 31.9m
+2026-07-17 17:15:12,590 | INFO    |   [  7/100] gas=105038  overhead= 1524.5ms  t_confirm=  1167ms  block=11292294  | elapsed 2.2m ETA 29.8m
+2026-07-17 17:15:36,891 | INFO    |   [  8/100] gas=105038  overhead=14010.5ms  t_confirm= 13637ms  block=11292296  | elapsed 2.6m ETA 30.4m
+2026-07-17 17:16:00,794 | INFO    |   [  9/100] gas=105038  overhead=13982.1ms  t_confirm= 13613ms  block=11292298  | elapsed 3.0m ETA 30.8m
+2026-07-17 17:16:27,481 | INFO    |   [ 10/100] gas=105038  overhead=16342.1ms  t_confirm= 16008ms  block=11292300  | elapsed 3.5m ETA 31.4m
+2026-07-17 17:16:48,675 | INFO    |   [ 11/100] gas=105038  overhead=11034.6ms  t_confirm= 10666ms  block=11292302  | elapsed 3.8m ETA 31.1m
+2026-07-17 17:17:01,091 | INFO    |   [ 12/100] gas=105038  overhead= 3561.9ms  t_confirm=  3218ms  block=11292303  | elapsed 4.0m ETA 29.7m
+2026-07-17 17:17:25,535 | INFO    |   [ 13/100] gas=105038  overhead=15575.0ms  t_confirm= 15230ms  block=11292305  | elapsed 4.5m ETA 29.8m
+2026-07-17 17:17:37,540 | INFO    |   [ 14/100] gas=105038  overhead= 3087.1ms  t_confirm=  2729ms  block=11292306  | elapsed 4.7m ETA 28.6m
+2026-07-17 17:17:49,486 | INFO    |   [ 15/100] gas=105038  overhead= 2809.3ms  t_confirm=  2470ms  block=11292307  | elapsed 4.9m ETA 27.5m
+2026-07-17 17:18:12,541 | INFO    |   [ 16/100] gas=105026  overhead=12340.7ms  t_confirm= 12001ms  block=11292309  | elapsed 5.2m ETA 27.5m
+2026-07-17 17:18:24,504 | INFO    |   [ 17/100] gas=105038  overhead= 1303.3ms  t_confirm=   936ms  block=11292310  | elapsed 5.4m ETA 26.6m
+2026-07-17 17:18:49,546 | INFO    |   [ 18/100] gas=105038  overhead=14176.6ms  t_confirm= 13824ms  block=11292312  | elapsed 5.9m ETA 26.7m
+2026-07-17 17:19:13,604 | INFO    |   [ 19/100] gas=105038  overhead=13363.1ms  t_confirm= 12985ms  block=11292314  | elapsed 6.3m ETA 26.7m
+2026-07-17 17:19:37,295 | INFO    |   [ 20/100] gas=105026  overhead=13924.4ms  t_confirm= 13561ms  block=11292316  | elapsed 6.7m ETA 26.6m
+2026-07-17 17:19:48,766 | INFO    |   [ 21/100] gas=105038  overhead= 1546.8ms  t_confirm=  1185ms  block=11292317  | elapsed 6.8m ETA 25.7m
+2026-07-17 17:20:01,579 | INFO    |   [ 22/100] gas=105038  overhead= 1313.2ms  t_confirm=   946ms  block=11292318  | elapsed 7.1m ETA 25.0m
+2026-07-17 17:20:25,494 | INFO    |   [ 23/100] gas=105038  overhead=13086.9ms  t_confirm= 12715ms  block=11292320  | elapsed 7.5m ETA 25.0m
+2026-07-17 17:20:48,850 | INFO    |   [ 24/100] gas=105038  overhead=12356.0ms  t_confirm= 12013ms  block=11292322  | elapsed 7.8m ETA 24.8m
+2026-07-17 17:21:01,376 | INFO    |   [ 25/100] gas=105038  overhead= 2840.9ms  t_confirm=  2493ms  block=11292323  | elapsed 8.1m ETA 24.2m
+2026-07-17 17:21:25,676 | INFO    |   [ 26/100] gas=105038  overhead=14379.0ms  t_confirm= 14028ms  block=11292325  | elapsed 8.5m ETA 24.1m
+2026-07-17 17:21:48,677 | INFO    |   [ 27/100] gas=105038  overhead=13346.9ms  t_confirm= 12984ms  block=11292327  | elapsed 8.8m ETA 23.9m
+2026-07-17 17:22:01,503 | INFO    |   [ 28/100] gas=105038  overhead= 3560.9ms  t_confirm=  3219ms  block=11292328  | elapsed 9.1m ETA 23.3m
+2026-07-17 17:22:24,612 | INFO    |   [ 29/100] gas=105038  overhead=12551.9ms  t_confirm= 12192ms  block=11292330  | elapsed 9.4m ETA 23.1m
+2026-07-17 17:22:36,624 | INFO    |   [ 30/100] gas=105038  overhead= 2075.6ms  t_confirm=  1703ms  block=11292331  | elapsed 9.6m ETA 22.5m
+2026-07-17 17:23:00,653 | INFO    |   [ 31/100] gas=105038  overhead=13822.0ms  t_confirm= 13460ms  block=11292333  | elapsed 10.0m ETA 22.3m
+2026-07-17 17:23:12,471 | INFO    |   [ 32/100] gas=105038  overhead= 2032.7ms  t_confirm=  1688ms  block=11292334  | elapsed 10.2m ETA 21.8m
+2026-07-17 17:23:36,769 | INFO    |   [ 33/100] gas=105038  overhead=14022.4ms  t_confirm= 13686ms  block=11292336  | elapsed 10.6m ETA 21.6m
+2026-07-17 17:24:03,501 | INFO    |   [ 34/100] gas=105038  overhead=16944.3ms  t_confirm= 16583ms  block=11292338  | elapsed 11.1m ETA 21.5m
+2026-07-17 17:24:24,649 | INFO    |   [ 35/100] gas=105038  overhead=11545.5ms  t_confirm= 11189ms  block=11292340  | elapsed 11.4m ETA 21.2m
+2026-07-17 17:24:39,586 | INFO    |   [ 36/100] gas=105038  overhead= 4951.3ms  t_confirm=  4569ms  block=11292341  | elapsed 11.7m ETA 20.8m
+2026-07-17 17:25:01,458 | INFO    |   [ 37/100] gas=105026  overhead=11315.5ms  t_confirm= 10939ms  block=11292343  | elapsed 12.1m ETA 20.5m
+2026-07-17 17:25:24,581 | INFO    |   [ 38/100] gas=105038  overhead=13154.2ms  t_confirm= 12806ms  block=11292345  | elapsed 12.4m ETA 20.3m
+2026-07-17 17:25:37,743 | INFO    |   [ 39/100] gas=105038  overhead= 2562.7ms  t_confirm=  2209ms  block=11292346  | elapsed 12.7m ETA 19.8m
+2026-07-17 17:26:01,419 | INFO    |   [ 40/100] gas=105038  overhead=13223.1ms  t_confirm= 12777ms  block=11292348  | elapsed 13.1m ETA 19.6m
+2026-07-17 17:26:13,872 | INFO    |   [ 41/100] gas=105038  overhead= 2582.8ms  t_confirm=  2238ms  block=11292349  | elapsed 13.3m ETA 19.1m
+2026-07-17 17:26:36,700 | INFO    |   [ 42/100] gas=105026  overhead=12611.1ms  t_confirm= 12258ms  block=11292351  | elapsed 13.6m ETA 18.8m
+2026-07-17 17:27:01,292 | INFO    |   [ 43/100] gas=105038  overhead=14991.6ms  t_confirm= 14618ms  block=11292352  | elapsed 14.1m ETA 18.6m
+2026-07-17 17:27:15,519 | INFO    |   [ 44/100] gas=105038  overhead= 3050.4ms  t_confirm=  2717ms  block=11292353  | elapsed 14.3m ETA 18.2m
+2026-07-17 17:27:36,762 | INFO    |   [ 45/100] gas=105014  overhead=10535.7ms  t_confirm= 10159ms  block=11292355  | elapsed 14.6m ETA 17.9m
+2026-07-17 17:28:00,990 | INFO    |   [ 46/100] gas=105038  overhead=13357.0ms  t_confirm= 13001ms  block=11292357  | elapsed 15.0m ETA 17.7m
+2026-07-17 17:28:13,602 | INFO    |   [ 47/100] gas=105038  overhead= 3328.6ms  t_confirm=  2981ms  block=11292358  | elapsed 15.3m ETA 17.2m
+2026-07-17 17:28:37,666 | INFO    |   [ 48/100] gas=105038  overhead=13733.4ms  t_confirm= 13357ms  block=11292360  | elapsed 15.7m ETA 17.0m
+2026-07-17 17:29:03,647 | INFO    |   [ 49/100] gas=105038  overhead=14486.1ms  t_confirm= 14126ms  block=11292362  | elapsed 16.1m ETA 16.7m
+2026-07-17 17:29:24,826 | INFO    |   [ 50/100] gas=105038  overhead=11357.2ms  t_confirm= 11016ms  block=11292364  | elapsed 16.4m ETA 16.4m
+2026-07-17 17:29:48,736 | INFO    |   [ 51/100] gas=105038  overhead=11897.4ms  t_confirm= 11524ms  block=11292366  | elapsed 16.8m ETA 16.2m
+2026-07-17 17:30:12,727 | INFO    |   [ 52/100] gas=105038  overhead=12126.0ms  t_confirm= 11768ms  block=11292368  | elapsed 17.2m ETA 15.9m
+2026-07-17 17:30:24,695 | INFO    |   [ 53/100] gas=105026  overhead= 2799.1ms  t_confirm=  2461ms  block=11292369  | elapsed 17.4m ETA 15.5m
+2026-07-17 17:30:37,638 | INFO    |   [ 54/100] gas=105038  overhead= 3863.6ms  t_confirm=  3502ms  block=11292370  | elapsed 17.7m ETA 15.0m
+2026-07-17 17:30:51,489 | INFO    |   [ 55/100] gas=105026  overhead= 4879.1ms  t_confirm=  4534ms  block=11292371  | elapsed 17.9m ETA 14.6m
+2026-07-17 17:31:13,510 | INFO    |   [ 56/100] gas=105038  overhead=13052.3ms  t_confirm= 12715ms  block=11292373  | elapsed 18.3m ETA 14.3m
+2026-07-17 17:31:25,762 | INFO    |   [ 57/100] gas=105026  overhead= 3135.8ms  t_confirm=  2776ms  block=11292374  | elapsed 18.5m ETA 13.9m
+2026-07-17 17:31:36,525 | INFO    |   [ 58/100] gas=105038  overhead= 1782.2ms  t_confirm=  1429ms  block=11292375  | elapsed 18.6m ETA 13.5m
+2026-07-17 17:31:49,720 | INFO    |   [ 59/100] gas=105026  overhead= 3853.0ms  t_confirm=  3483ms  block=11292376  | elapsed 18.9m ETA 13.1m
+2026-07-17 17:32:01,540 | INFO    |   [ 60/100] gas=105038  overhead= 3067.5ms  t_confirm=  2722ms  block=11292377  | elapsed 19.1m ETA 12.7m
+2026-07-17 17:32:24,712 | INFO    |   [ 61/100] gas=105038  overhead=14057.9ms  t_confirm= 13703ms  block=11292379  | elapsed 19.4m ETA 12.4m
+2026-07-17 17:32:37,377 | INFO    |   [ 62/100] gas=105038  overhead= 9486.7ms  t_confirm=  9146ms  block=11292380  | elapsed 19.7m ETA 12.0m
+2026-07-17 17:32:48,773 | INFO    |   [ 63/100] gas=105038  overhead= 2538.5ms  t_confirm=  2206ms  block=11292381  | elapsed 19.8m ETA 11.7m
+2026-07-17 17:33:12,726 | INFO    |   [ 64/100] gas=105038  overhead=14513.4ms  t_confirm= 14166ms  block=11292383  | elapsed 20.2m ETA 11.4m
+2026-07-17 17:33:27,481 | INFO    |   [ 65/100] gas=105026  overhead= 5705.0ms  t_confirm=  5352ms  block=11292384  | elapsed 20.5m ETA 11.0m
+2026-07-17 17:33:49,324 | INFO    |   [ 66/100] gas=105038  overhead=13007.5ms  t_confirm= 12665ms  block=11292386  | elapsed 20.9m ETA 10.7m
+2026-07-17 17:34:01,686 | INFO    |   [ 67/100] gas=105038  overhead= 3306.9ms  t_confirm=  2955ms  block=11292387  | elapsed 21.1m ETA 10.4m
+2026-07-17 17:34:13,560 | INFO    |   [ 68/100] gas=105038  overhead= 2797.1ms  t_confirm=  2447ms  block=11292388  | elapsed 21.3m ETA 10.0m
+2026-07-17 17:34:36,977 | INFO    |   [ 69/100] gas=105026  overhead=14052.7ms  t_confirm= 13685ms  block=11292390  | elapsed 21.6m ETA 9.7m
+2026-07-17 17:34:48,890 | INFO    |   [ 70/100] gas=105038  overhead= 3069.1ms  t_confirm=  2734ms  block=11292391  | elapsed 21.8m ETA 9.4m
+2026-07-17 17:35:00,804 | INFO    |   [ 71/100] gas=105038  overhead= 2816.9ms  t_confirm=  2460ms  block=11292392  | elapsed 22.0m ETA 9.0m
+2026-07-17 17:35:13,508 | INFO    |   [ 72/100] gas=105038  overhead= 3574.5ms  t_confirm=  3211ms  block=11292393  | elapsed 22.3m ETA 8.7m
+2026-07-17 17:35:39,597 | INFO    |   [ 73/100] gas=105026  overhead=17150.9ms  t_confirm= 16803ms  block=11292395  | elapsed 22.7m ETA 8.4m
+2026-07-17 17:36:01,414 | INFO    |   [ 74/100] gas=105038  overhead=12601.6ms  t_confirm= 12227ms  block=11292397  | elapsed 23.1m ETA 8.1m
+2026-07-17 17:36:12,603 | INFO    |   [ 75/100] gas=105038  overhead= 2317.9ms  t_confirm=  1959ms  block=11292398  | elapsed 23.2m ETA 7.7m
+2026-07-17 17:36:24,884 | INFO    |   [ 76/100] gas=105038  overhead= 3075.7ms  t_confirm=  2738ms  block=11292399  | elapsed 23.4m ETA 7.4m
+2026-07-17 17:36:37,881 | INFO    |   [ 77/100] gas=105038  overhead= 3833.6ms  t_confirm=  3483ms  block=11292400  | elapsed 23.7m ETA 7.1m
+2026-07-17 17:36:49,318 | INFO    |   [ 78/100] gas=105038  overhead= 2288.4ms  t_confirm=  1934ms  block=11292401  | elapsed 23.9m ETA 6.7m
+2026-07-17 17:37:01,736 | INFO    |   [ 79/100] gas=105038  overhead= 3289.0ms  t_confirm=  2957ms  block=11292402  | elapsed 24.1m ETA 6.4m
+2026-07-17 17:37:13,447 | INFO    |   [ 80/100] gas=105038  overhead= 2537.1ms  t_confirm=  2201ms  block=11292403  | elapsed 24.3m ETA 6.1m
+2026-07-17 17:37:24,635 | INFO    |   [ 81/100] gas=105038  overhead= 2023.3ms  t_confirm=  1680ms  block=11292404  | elapsed 24.4m ETA 5.7m
+2026-07-17 17:37:39,384 | INFO    |   [ 82/100] gas=105038  overhead= 5344.7ms  t_confirm=  5011ms  block=11292405  | elapsed 24.7m ETA 5.4m
+2026-07-17 17:38:01,368 | INFO    |   [ 83/100] gas=105038  overhead=12967.9ms  t_confirm= 12631ms  block=11292407  | elapsed 25.1m ETA 5.1m
+2026-07-17 17:38:13,504 | INFO    |   [ 84/100] gas=105038  overhead= 3044.0ms  t_confirm=  2709ms  block=11292408  | elapsed 25.3m ETA 4.8m
+2026-07-17 17:38:37,567 | INFO    |   [ 85/100] gas=105038  overhead=14307.6ms  t_confirm= 13711ms  block=11292410  | elapsed 25.7m ETA 4.5m
+2026-07-17 17:39:00,610 | INFO    |   [ 86/100] gas=105038  overhead=13803.2ms  t_confirm= 13456ms  block=11292412  | elapsed 26.0m ETA 4.2m
+2026-07-17 17:39:12,604 | INFO    |   [ 87/100] gas=105038  overhead= 3052.3ms  t_confirm=  2712ms  block=11292413  | elapsed 26.2m ETA 3.9m
+2026-07-17 17:39:24,612 | INFO    |   [ 88/100] gas=105038  overhead= 2814.8ms  t_confirm=  2473ms  block=11292414  | elapsed 26.4m ETA 3.6m
+2026-07-17 17:39:49,517 | INFO    |   [ 89/100] gas=105038  overhead=15594.1ms  t_confirm= 15243ms  block=11292416  | elapsed 26.9m ETA 3.3m
+2026-07-17 17:40:12,556 | INFO    |   [ 90/100] gas=105026  overhead=13840.6ms  t_confirm= 13468ms  block=11292418  | elapsed 27.2m ETA 3.0m
+2026-07-17 17:40:24,636 | INFO    |   [ 91/100] gas=105038  overhead= 3069.1ms  t_confirm=  2716ms  block=11292419  | elapsed 27.4m ETA 2.7m
+2026-07-17 17:40:37,749 | INFO    |   [ 92/100] gas=105038  overhead= 4138.6ms  t_confirm=  3770ms  block=11292420  | elapsed 27.7m ETA 2.4m
+2026-07-17 17:40:49,390 | INFO    |   [ 93/100] gas=105026  overhead= 2563.9ms  t_confirm=  2197ms  block=11292421  | elapsed 27.9m ETA 2.1m
+2026-07-17 17:41:12,554 | INFO    |   [ 94/100] gas=105038  overhead=14076.5ms  t_confirm= 13751ms  block=11292423  | elapsed 28.2m ETA 1.8m
+2026-07-17 17:41:24,598 | INFO    |   [ 95/100] gas=105038  overhead= 2806.3ms  t_confirm=  2454ms  block=11292424  | elapsed 28.4m ETA 1.5m
+2026-07-17 17:41:37,390 | INFO    |   [ 96/100] gas=105038  overhead= 3548.8ms  t_confirm=  3216ms  block=11292425  | elapsed 28.7m ETA 1.2m
+2026-07-17 17:42:00,964 | INFO    |   [ 97/100] gas=105038  overhead=14897.5ms  t_confirm= 14530ms  block=11292427  | elapsed 29.0m ETA 0.9m
+2026-07-17 17:42:13,444 | INFO    |   [ 98/100] gas=105038  overhead= 3539.8ms  t_confirm=  3215ms  block=11292428  | elapsed 29.3m ETA 0.6m
+2026-07-17 17:42:25,926 | INFO    |   [ 99/100] gas=105026  overhead= 3823.1ms  t_confirm=  3488ms  block=11292429  | elapsed 29.5m ETA 0.3m
+2026-07-17 17:42:37,458 | INFO    |   [100/100] gas=105038  overhead= 2548.8ms  t_confirm=  2195ms  block=11292430  | elapsed 29.7m ETA 0.0m
+2026-07-17 17:42:37,466 | INFO    | [ckpt] saved phase1_records.json
+2026-07-17 17:42:37,467 | INFO    | 
+2026-07-17 17:42:37,467 | INFO    | [phase 2] verifying all 100 records on-chain (single caching pass)…
+2026-07-17 17:42:42,169 | INFO    |   verified  10/100  (elapsed    4.7s  ETA   42.3s  (10/100))
+2026-07-17 17:42:46,898 | INFO    |   verified  20/100  (elapsed    9.4s  ETA   37.7s  (20/100))
+2026-07-17 17:42:51,520 | INFO    |   verified  30/100  (elapsed   14.1s  ETA   32.8s  (30/100))
+2026-07-17 17:42:56,150 | INFO    |   verified  40/100  (elapsed   18.7s  ETA   28.0s  (40/100))
+2026-07-17 17:43:00,825 | INFO    |   verified  50/100  (elapsed   23.4s  ETA   23.4s  (50/100))
+2026-07-17 17:43:05,465 | INFO    |   verified  60/100  (elapsed   28.0s  ETA   18.7s  (60/100))
+2026-07-17 17:43:10,071 | INFO    |   verified  70/100  (elapsed   32.6s  ETA   14.0s  (70/100))
+2026-07-17 17:43:14,747 | INFO    |   verified  80/100  (elapsed   37.3s  ETA    9.3s  (80/100))
+2026-07-17 17:43:19,350 | INFO    |   verified  90/100  (elapsed   41.9s  ETA    4.7s  (90/100))
+2026-07-17 17:43:24,240 | INFO    |   verified 100/100  (elapsed   46.8s  ETA    0.0s  (100/100))
+2026-07-17 17:43:24,241 | INFO    |   100/100 records verified successfully
+2026-07-17 17:43:24,243 | INFO    | [ckpt] saved phase2_cache.json
+2026-07-17 17:43:24,246 | INFO    | 
+2026-07-17 17:43:24,247 | INFO    | [phase 3] adversarial trials (500/attack × 4 attacks = 2000 events, in-memory, zero-RPC)…
+2026-07-17 17:43:24,438 | INFO    |   [  50/2000] Del: 13  Mod: 13  Rep: 12  Cha: 12  elapsed    0.2s  ETA    7.4s
+2026-07-17 17:43:24,603 | INFO    |   [ 100/2000] Del: 25  Mod: 25  Rep: 25  Cha: 25  elapsed    0.4s  ETA    6.8s
+2026-07-17 17:43:24,764 | INFO    |   [ 150/2000] Del: 38  Mod: 38  Rep: 37  Cha: 37  elapsed    0.5s  ETA    6.4s
+2026-07-17 17:43:24,953 | INFO    |   [ 200/2000] Del: 50  Mod: 50  Rep: 50  Cha: 50  elapsed    0.7s  ETA    6.3s
+2026-07-17 17:43:25,142 | INFO    |   [ 250/2000] Del: 63  Mod: 63  Rep: 62  Cha: 62  elapsed    0.9s  ETA    6.3s
+2026-07-17 17:43:25,316 | INFO    |   [ 300/2000] Del: 75  Mod: 75  Rep: 75  Cha: 75  elapsed    1.1s  ETA    6.1s
+2026-07-17 17:43:25,523 | INFO    |   [ 350/2000] Del: 88  Mod: 88  Rep: 87  Cha: 87  elapsed    1.3s  ETA    6.0s
+2026-07-17 17:43:25,707 | INFO    |   [ 400/2000] Del:100  Mod:100  Rep:100  Cha:100  elapsed    1.5s  ETA    5.8s
+2026-07-17 17:43:25,898 | INFO    |   [ 450/2000] Del:113  Mod:113  Rep:112  Cha:112  elapsed    1.7s  ETA    5.7s
+2026-07-17 17:43:26,089 | INFO    |   [ 500/2000] Del:125  Mod:125  Rep:125  Cha:125  elapsed    1.8s  ETA    5.5s
+2026-07-17 17:43:26,289 | INFO    |   [ 550/2000] Del:138  Mod:138  Rep:137  Cha:137  elapsed    2.0s  ETA    5.4s
+2026-07-17 17:43:26,492 | INFO    |   [ 600/2000] Del:150  Mod:150  Rep:150  Cha:150  elapsed    2.2s  ETA    5.2s
+2026-07-17 17:43:26,708 | INFO    |   [ 650/2000] Del:163  Mod:163  Rep:162  Cha:162  elapsed    2.5s  ETA    5.1s
+2026-07-17 17:43:26,904 | INFO    |   [ 700/2000] Del:175  Mod:175  Rep:175  Cha:175  elapsed    2.7s  ETA    4.9s
+2026-07-17 17:43:27,123 | INFO    |   [ 750/2000] Del:188  Mod:188  Rep:187  Cha:187  elapsed    2.9s  ETA    4.8s
+2026-07-17 17:43:27,305 | INFO    |   [ 800/2000] Del:200  Mod:200  Rep:200  Cha:200  elapsed    3.1s  ETA    4.6s
+2026-07-17 17:43:27,508 | INFO    |   [ 850/2000] Del:213  Mod:213  Rep:212  Cha:212  elapsed    3.3s  ETA    4.4s
+2026-07-17 17:43:27,729 | INFO    |   [ 900/2000] Del:225  Mod:225  Rep:225  Cha:225  elapsed    3.5s  ETA    4.3s
+2026-07-17 17:43:27,954 | INFO    |   [ 950/2000] Del:238  Mod:238  Rep:237  Cha:237  elapsed    3.7s  ETA    4.1s
+2026-07-17 17:43:28,153 | INFO    |   [1000/2000] Del:250  Mod:250  Rep:250  Cha:250  elapsed    3.9s  ETA    3.9s
+2026-07-17 17:43:28,357 | INFO    |   [1050/2000] Del:263  Mod:263  Rep:262  Cha:262  elapsed    4.1s  ETA    3.7s
+2026-07-17 17:43:28,548 | INFO    |   [1100/2000] Del:275  Mod:275  Rep:275  Cha:275  elapsed    4.3s  ETA    3.5s
+2026-07-17 17:43:28,764 | INFO    |   [1150/2000] Del:288  Mod:288  Rep:287  Cha:287  elapsed    4.5s  ETA    3.3s
+2026-07-17 17:43:28,972 | INFO    |   [1200/2000] Del:300  Mod:300  Rep:300  Cha:300  elapsed    4.7s  ETA    3.1s
+2026-07-17 17:43:29,169 | INFO    |   [1250/2000] Del:313  Mod:313  Rep:312  Cha:312  elapsed    4.9s  ETA    3.0s
+2026-07-17 17:43:29,372 | INFO    |   [1300/2000] Del:325  Mod:325  Rep:325  Cha:325  elapsed    5.1s  ETA    2.8s
+2026-07-17 17:43:29,601 | INFO    |   [1350/2000] Del:338  Mod:338  Rep:337  Cha:337  elapsed    5.4s  ETA    2.6s
+2026-07-17 17:43:29,791 | INFO    |   [1400/2000] Del:350  Mod:350  Rep:350  Cha:350  elapsed    5.5s  ETA    2.4s
+2026-07-17 17:43:30,011 | INFO    |   [1450/2000] Del:363  Mod:363  Rep:362  Cha:362  elapsed    5.8s  ETA    2.2s
+2026-07-17 17:43:30,236 | INFO    |   [1500/2000] Del:375  Mod:375  Rep:375  Cha:375  elapsed    6.0s  ETA    2.0s
+2026-07-17 17:43:30,439 | INFO    |   [1550/2000] Del:388  Mod:388  Rep:387  Cha:387  elapsed    6.2s  ETA    1.8s
+2026-07-17 17:43:30,622 | INFO    |   [1600/2000] Del:400  Mod:400  Rep:400  Cha:400  elapsed    6.4s  ETA    1.6s
+2026-07-17 17:43:30,831 | INFO    |   [1650/2000] Del:413  Mod:413  Rep:412  Cha:412  elapsed    6.6s  ETA    1.4s
+2026-07-17 17:43:31,051 | INFO    |   [1700/2000] Del:425  Mod:425  Rep:425  Cha:425  elapsed    6.8s  ETA    1.2s
+2026-07-17 17:43:31,242 | INFO    |   [1750/2000] Del:438  Mod:438  Rep:437  Cha:437  elapsed    7.0s  ETA    1.0s
+2026-07-17 17:43:31,443 | INFO    |   [1800/2000] Del:450  Mod:450  Rep:450  Cha:450  elapsed    7.2s  ETA    0.8s
+2026-07-17 17:43:31,652 | INFO    |   [1850/2000] Del:463  Mod:463  Rep:462  Cha:462  elapsed    7.4s  ETA    0.6s
+2026-07-17 17:43:31,860 | INFO    |   [1900/2000] Del:475  Mod:475  Rep:475  Cha:475  elapsed    7.6s  ETA    0.4s
+2026-07-17 17:43:32,071 | INFO    |   [1950/2000] Del:488  Mod:488  Rep:487  Cha:487  elapsed    7.8s  ETA    0.2s
+2026-07-17 17:43:32,264 | INFO    |   [2000/2000] Del:500  Mod:500  Rep:500  Cha:500  elapsed    8.0s  ETA    0.0s
+2026-07-17 17:43:32,264 | INFO    | [phase 3] completed in 8.0s
+2026-07-17 17:43:32,268 | INFO    | [ckpt] saved phase3_tdr.json
+2026-07-17 17:43:32,268 | INFO    | 
+2026-07-17 17:43:32,269 | INFO    | [phase 4] statistics
+2026-07-17 17:43:32,765 | INFO    | 
+2026-07-17 17:43:32,767 | INFO    | [phase 5] emitting artefacts…
+2026-07-17 17:43:48,104 | INFO    | 
+2026-07-17 17:43:48,105 | INFO    | ============================================================================
+2026-07-17 17:43:48,106 | INFO    | LIVE SEPOLIA RESULTS — written to: c:\Users\Admin\OneDrive\Documents\Chainguard BCCA2026 Conference Paper\outputs
+2026-07-17 17:43:48,106 | INFO    | ============================================================================
+2026-07-17 17:43:48,106 | INFO    | Wall-clock time         : 31.8 min
+2026-07-17 17:43:48,107 | INFO    | Contract address        : 0xC71AA34BFd3052C1229C7520404d8aD1CAfdbD60
+2026-07-17 17:43:48,107 | INFO    | Deploy gas              : 752,560
+2026-07-17 17:43:48,107 | INFO    | ChainGuard overhead     : mean=8155.2 ms  [7126.3, 9188.0]
+2026-07-17 17:43:48,108 | INFO    | Cryptographic core      : mean=2.250 ms ± 0.320
+2026-07-17 17:43:48,108 | INFO    |   t_hash=0.122  t_ipfs=2.128  t_sign=177.5  t_confirm=7799
+2026-07-17 17:43:48,109 | INFO    | Gas per record          : mean=105,207  CI=[105,035, 105,550]
+2026-07-17 17:43:48,109 | INFO    | Cost per record (30gw)  : $8.8374
+2026-07-17 17:43:48,110 | INFO    | Live base fee (this run): 1.052 gwei → $0.3100/rec
+2026-07-17 17:43:48,110 | INFO    | L2 Arbitrum One         : $0.5302  [0.2651, 0.8837]
+2026-07-17 17:43:48,111 | INFO    | L2 Optimism             : $0.8837
+2026-07-17 17:43:48,111 | INFO    | L2 Polygon zkEVM        : $0.7070
+2026-07-17 17:43:48,111 | INFO    | L2 Base                 : $0.6186
+2026-07-17 17:43:48,112 | INFO    | Tamper Detection Rate (%):
+2026-07-17 17:43:48,112 | INFO    |   ChainGuard     100.0   100.0   100.0   100.0   overall=100.00%
+2026-07-17 17:43:48,113 | INFO    |   Hash-Chain       0.0     0.0    14.4     0.0   overall=3.60%
+2026-07-17 17:43:48,113 | INFO    |   CT-Merkle        0.0     0.0    14.4     0.0   overall=3.60%
+2026-07-17 17:43:48,114 | INFO    |   SQLite           0.0     0.0     0.0     0.0   overall=0.00%
+2026-07-17 17:43:48,114 | INFO    |   LogStamping      0.0     0.0    14.4    96.6   overall=27.75%
+2026-07-17 17:43:48,115 | INFO    | Wilson 95% CI (chain-regen):
+2026-07-17 17:43:48,115 | INFO    |   cg_chain_regen     = [99.24, 100.00]%
+2026-07-17 17:43:48,116 | INFO    |   ls_chain_regen     = [94.62, 97.87]%
+2026-07-17 17:43:48,116 | INFO    |   hc_chain_regen     = [0.00, 0.76]%
+2026-07-17 17:43:48,117 | INFO    |   ct_chain_regen     = [0.00, 0.76]%
+2026-07-17 17:43:48,117 | INFO    | Effect sizes:
+2026-07-17 17:43:48,117 | INFO    |   chainguard_vs_hashchain          d=2.15  t=15.18  dof=99.0
+2026-07-17 17:43:48,118 | INFO    |   chainguard_vs_sqlite             d=2.14  t=15.15  dof=99.0
+2026-07-17 17:43:48,118 | INFO    | Artefacts written to: c:\Users\Admin\OneDrive\Documents\Chainguard BCCA2026 Conference Paper\outputs
+2026-07-17 17:43:48,120 | INFO    |   - 10 PDF figures + PNG twins
+2026-07-17 17:43:48,121 | INFO    |   - chainguard_results.xlsx   (11 worksheets)
+2026-07-17 17:43:48,121 | INFO    |   - chainguard_summary.txt
+2026-07-17 17:43:48,121 | INFO    |   - experiment.log            (full run log)

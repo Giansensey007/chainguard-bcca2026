@@ -1,0 +1,1 @@
+{"model_id": "gpt2-124M", "prompt": "Gas optimisation in Solidity contracts is achieved by", "response": "using the SPMT2/SPMT3 code.\n\nWhen a contract is written, you might see a value added for each of the contracts. For a SPMT3 contract, these are the outputs:\n\n{:", "session_id": "s80", "timestamp": 1784118187.6007497}
