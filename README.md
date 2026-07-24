@@ -29,7 +29,7 @@ Required environment variables:
 ```bash
 export SEPOLIA_PRIVATE_KEY=0xYOUR_KEY
 export SEPOLIA_RPC_URL=https://rpc.sepolia.org   # optional
-python chainguard_camera_ready.py
+python chainguard.py
 ```
 
 Artefacts are written under `outputs/` (gitignored).
