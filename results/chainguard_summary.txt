@@ -44,7 +44,7 @@ Welch t-test (ChainGuard vs Hash-Chain): t = 15.18, dof = 99.0; Cohen's d = 2.15
 
 5. SIGNIFICANT TRENDS
 --------------------------------------------------------------------------------
-* Temporal drift: slope = -41.7993 ms/record, R² = 0.0511 → stable; no meaningful trend.
+* Temporal drift: slope = -41.7993 ms/record, R² = 0.0511, stable; no meaningful trend.
 * Reliability: 100/100 record commits succeeded across 10 10-record windows during a 32-minute Sepolia run.
 
 6. PERFORMANCE OBSERVATIONS

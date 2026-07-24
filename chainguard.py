@@ -1565,7 +1565,7 @@ def main():
                 done += N_ATTACKS_PER_TYPE
                 el = time.time() - phase3_t0
                 rem = el / done * (total_events - done) if done else 0.0
-                log.info(f"  ✓ {a_name:<20} completed  "
+                log.info(f"  [ok] {a_name:<20} completed  "
                          f"elapsed {el:6.1f}s  ETA {rem:6.1f}s  "
                          f"({done}/{total_events})")
     else:

@@ -19,7 +19,7 @@
 2026-07-17 17:12:56,691 | INFO    | HTTP Request: HEAD https://huggingface.co/gpt2/resolve/main/config.json "HTTP/1.1 200 OK"
 2026-07-17 17:12:56,950 | INFO    | HTTP Request: HEAD https://huggingface.co/gpt2/resolve/main/model.safetensors "HTTP/1.1 302 Found"
 2026-07-17 17:12:58,137 | INFO    | HTTP Request: HEAD https://huggingface.co/gpt2/resolve/main/generation_config.json "HTTP/1.1 200 OK"
-2026-07-17 17:12:58,155 | INFO    | [llm] loaded: 124,439,808 params → gpt2-124M
+2026-07-17 17:12:58,155 | INFO    | [llm] loaded: 124,439,808 params as gpt2-124M
 2026-07-17 17:12:58,189 | INFO    | 
 2026-07-17 17:12:58,192 | INFO    | [phase 1] committing 100 records to Sepolia…
 2026-07-17 17:13:13,813 | INFO    |   [  1/100] gas=122138  overhead= 5056.4ms  t_confirm=  4717ms  block=11292284  | elapsed 0.3m ETA 25.8m
@@ -197,7 +197,7 @@
 2026-07-17 17:43:48,108 | INFO    |   t_hash=0.122  t_ipfs=2.128  t_sign=177.5  t_confirm=7799
 2026-07-17 17:43:48,109 | INFO    | Gas per record          : mean=105,207  CI=[105,035, 105,550]
 2026-07-17 17:43:48,109 | INFO    | Cost per record (30gw)  : $8.8374
-2026-07-17 17:43:48,110 | INFO    | Live base fee (this run): 1.052 gwei → $0.3100/rec
+2026-07-17 17:43:48,110 | INFO    | Live base fee (this run): 1.052 gwei = $0.3100/rec
 2026-07-17 17:43:48,110 | INFO    | L2 Arbitrum One         : $0.5302  [0.2651, 0.8837]
 2026-07-17 17:43:48,111 | INFO    | L2 Optimism             : $0.8837
 2026-07-17 17:43:48,111 | INFO    | L2 Polygon zkEVM        : $0.7070
