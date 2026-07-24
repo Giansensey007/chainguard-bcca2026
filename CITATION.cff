@@ -3,7 +3,7 @@ message: "If you use this artifact, please cite the paper below."
 title: "ChainGuard: BCCA 2026 Camera-Ready Artifact"
 authors:
   - family-names: Senpinar
-    given-names: Gian
+    given-names: Gian Seyitcan
 license: MIT
 repository-code: "https://github.com/Giansensey007/chainguard-bcca2026"
 version: 1.0.0
@@ -13,7 +13,9 @@ preferred-citation:
   title: "ChainGuard: A Blockchain-Based Immutable Audit Framework for LLM Inference with EU AI Act Compliance"
   authors:
     - family-names: Senpinar
-      given-names: Gian
+      given-names: Gian Seyitcan
+    - family-names: Tessone
+      given-names: Claudio J.
   conference:
     name: "BCCA 2026"
   year: 2026
