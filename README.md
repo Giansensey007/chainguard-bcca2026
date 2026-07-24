@@ -10,8 +10,15 @@ The script runs the camera-ready evaluation on Ethereum Sepolia:
 - 100 live blockchain commits + independent verification
 - 2,000 adversarial trials (deletion, modification, replay, chain-regeneration)
 - Comparisons vs Hash-Chain, CT-Merkle, SQLite, and LogStamping
-- Bootstrap / Wilson CIs, Welch’s *t*, Cohen’s *d*, L2 cost sensitivity
+- Bootstrap / Wilson CIs, Welch's *t*, Cohen's *d*, L2 cost sensitivity
 - Publication figures (PDF/PNG), Excel workbooks, and summary artefacts
+
+## Prerequisites
+
+- Python 3.10 or newer
+- A Sepolia account funded with test ETH (the full run consumes about 11.3M gas: contract deployment plus 100 commits)
+- Internet access at runtime: `py-solc-x` downloads solc 0.8.20 on first run, and `transformers` downloads the GPT-2 (124M) weights from the Hugging Face Hub
+- Expect roughly 30-35 minutes wall-clock for the full pipeline (dominated by Sepolia block confirmations)
 
 ## Setup
 
@@ -19,19 +26,17 @@ The script runs the camera-ready evaluation on Ethereum Sepolia:
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
-cp .env.example .env   # then edit credentials
+cp .env.example .env   # then fill in your credentials
 ```
 
-Required environment variables:
+The script reads `.env` from its own directory at startup; already-exported environment variables take precedence.
 
 | Variable | Description |
 |---|---|
-| `SEPOLIA_PRIVATE_KEY` | Funded Sepolia account key |
+| `SEPOLIA_PRIVATE_KEY` | Funded Sepolia account key (required) |
 | `SEPOLIA_RPC_URL` | Optional; defaults to `https://rpc.sepolia.org` |
 
 ```bash
-export SEPOLIA_PRIVATE_KEY=0xYOUR_KEY
-export SEPOLIA_RPC_URL=https://rpc.sepolia.org   # optional
 python chainguard.py
 ```
 
@@ -44,7 +49,11 @@ The camera-ready run is archived under `results/`:
 - `chainguard_summary.txt`: full results summary
 - `chainguard_results.xlsx`: multi-sheet workbook (TDR, latency, gas, L2 costs, statistics)
 - `experiment.log`: complete run log
-- `figures/`: all paper figures (PDF and PNG)
+- `figures/`: all paper figures (PDF and PNG), numbered to match the paper:
+  `fig1` architecture, `fig2` TDR heatmap, `fig3` per-attack detection bars,
+  `fig4` latency decomposition, `fig5` latency CDF, `fig6` gas time series,
+  `fig7` confirmation-time series, `fig8` L1 vs L2 cost, `fig9` overhead
+  distribution, `fig10` effect-size forest plot
 - `data/`: raw records, checkpoints, verification cache, and the local IPFS store
 
 ## Determinism

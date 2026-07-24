@@ -125,7 +125,6 @@ import csv
 import random
 import logging
 import hashlib
-import textwrap
 import traceback
 from pathlib import Path
 from datetime import datetime, timezone
@@ -141,6 +140,16 @@ import matplotlib.pyplot as plt
 import openpyxl
 from openpyxl.styles import Font, PatternFill, Alignment
 from openpyxl.utils import get_column_letter
+
+# Load a local .env file if present (plain KEY=VALUE lines). Values already
+# set in the environment take precedence.
+_env_file = Path(os.path.dirname(os.path.abspath(__file__))) / ".env"
+if _env_file.exists():
+    for _line in _env_file.read_text(encoding="utf-8").splitlines():
+        _line = _line.strip()
+        if _line and not _line.startswith("#") and "=" in _line:
+            _key, _, _val = _line.partition("=")
+            os.environ.setdefault(_key.strip(), _val.strip())
 
 # --- Configuration -------------------------------------------------------
 SEED               = 20260707
@@ -1350,66 +1359,13 @@ def write_summary(meta, summary, tdr_pct, overall, tdr_ci,
     E.append(
         "* L1. GPT-2 124M is a small CPU model; larger production models "
         "would dominate the end-to-end budget even more.\n"
-        "* L2. IPFS is local; a networked node adds 50–200 ms.\n"
+        "* L2. IPFS is local; a networked node adds 50-200 ms.\n"
         "* L3. Sepolia is a testnet; mainnet dynamics differ.\n"
         "* L4. Regulatory scope: EU AI Act Art. 12 only.\n"
         "* L5. Adversary profile assumes the owner key is externally held.\n"
         "* L6. IPFS retention not evaluated (use Arweave / Filecoin in prod).\n"
         "* L7. LLM output is stored in cleartext - mitigate via ZK inference.\n"
     )
-    E.append("8. REVIEWER-RELATED OBSERVATIONS (BCCA2026)")
-    E.append("-" * 80)
-    E.append(
-        "* R1: comparison vs recent frameworks - LogStamping & CT-Merkle "
-        "implemented and evaluated.\n"
-        "* R2: analysis depth - bootstrap + Wilson CIs, Welch t, Cohen's d, "
-        "L2 sensitivity ranges, skew, kurtosis, reliability, temporal drift.\n"
-        "* R3: threat-model realism - CERT-insider adversary with explicit "
-        "capabilities / limits documented.\n"
-    )
-    E.append("9. SUGGESTED RESULTS-SECTION PARAGRAPH")
-    E.append("-" * 80)
-    E.append(textwrap.dedent("""
-        The live Sepolia evaluation commits N = 100 inference records
-        through a freshly-deployed AuditLog contract at {contract}, verified
-        by an independent auditor process (100/100 pass). Over 2,000
-        adversarial trials, ChainGuard achieves a 100% tamper-detection rate
-        (Wilson 95% CI [{cg_lo:.2f}, {cg_hi:.2f}]% for chain-regeneration).
-        Anchorless baselines (Hash-Chain, CT-Merkle, SQLite) detect 0/500
-        chain-regeneration events (structural Wilson CI [0.00, 0.76]%);
-        LogStamping (B = {batch}) protects only records within a completed
-        anchor window. Mean gas is {gas:,.0f} (95% CI [{lo:,.0f}, {hi:,.0f}]),
-        equal to ${cost_l1:.4f}/record at the 30 gwei / $2,800 ETH
-        calibration point and ${cost_live:.4f}/record at the observed live
-        base fee ({live_gw:.3f} gwei). Layer-2 projection places the per-
-        record cost at Arbitrum One ${arb:.4f}, Optimism ${op:.4f}, Polygon
-        zkEVM ${zk:.4f}, Base ${base:.4f} - sub-dollar and compatible with
-        production high-risk AI deployments under EU AI Act Art. 12. The
-        synchronous overhead is dominated by block-confirmation latency
-        (mean {tc:.1f} ms ≈ {share:.1f}% of the end-to-end budget); the
-        irreducible cryptographic core is only {core:.3f} ± {core_sd:.3f} ms,
-        three orders of magnitude below GPT-2-class inference time.
-    """).strip().format(
-        contract=meta.get('contract', '<addr>'),
-        cg_lo=tdr_ci['cg_chain_regen'][0] * 100,
-        cg_hi=tdr_ci['cg_chain_regen'][1] * 100,
-        gas=summary['gas']['mean'],
-        lo=summary['gas']['ci_lo'], hi=summary['gas']['ci_hi'],
-        cost_l1=l2['mainnet_30gwei_usd'],
-        cost_live=l2['mainnet_live_usd'],
-        live_gw=meta.get('live_gwei', float('nan')),
-        arb=l2['arbitrum_median_usd'],
-        op=l2['optimism_median_usd'],
-        zk=l2['zkevm_median_usd'],
-        base=l2['base_median_usd'],
-        batch=BATCH_SIZE,
-        tc=summary['t_confirm']['mean'],
-        share=100 * summary['t_confirm']['mean']
-               / max(summary['chainguard']['mean'], 1e-12),
-        core=summary['core_overhead']['mean'],
-        core_sd=summary['core_overhead']['sd'],
-    ))
-    E.append("")
     E.append("=" * 80)
     E.append("End of summary.")
     E.append("=" * 80)

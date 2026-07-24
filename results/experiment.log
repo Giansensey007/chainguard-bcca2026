@@ -1,8 +1,8 @@
 2026-07-17 17:12:02,496 | INFO    | ============================================================================
-2026-07-17 17:12:02,498 | INFO    |   ChainGuard LIVE pipeline — Ethereum Sepolia (v4, optimised)
+2026-07-17 17:12:02,498 | INFO    |   ChainGuard LIVE pipeline - Ethereum Sepolia (v4, optimised)
 2026-07-17 17:12:02,498 | INFO    | ============================================================================
 2026-07-17 17:12:02,499 | INFO    |   N_RECORDS=100  N_ATTACKS_PER_TYPE=500
-2026-07-17 17:12:02,499 | INFO    |   Outputs directory: c:\Users\Admin\OneDrive\Documents\Chainguard BCCA2026 Conference Paper\outputs
+2026-07-17 17:12:02,499 | INFO    |   Outputs directory: outputs
 2026-07-17 17:12:04,717 | INFO    | [chain] connected. addr=0x67a402B8E29b9778992C92fdbacc176DF529899C balance=9.9710 ETH gas_price=1.049 gwei
 2026-07-17 17:12:04,720 | INFO    | [chain] compiling AuditLog.sol (solc 0.8.20)…
 2026-07-17 17:12:04,726 | INFO    | Using solc version 0.8.20
@@ -187,7 +187,7 @@
 2026-07-17 17:43:32,767 | INFO    | [phase 5] emitting artefacts…
 2026-07-17 17:43:48,104 | INFO    | 
 2026-07-17 17:43:48,105 | INFO    | ============================================================================
-2026-07-17 17:43:48,106 | INFO    | LIVE SEPOLIA RESULTS — written to: c:\Users\Admin\OneDrive\Documents\Chainguard BCCA2026 Conference Paper\outputs
+2026-07-17 17:43:48,106 | INFO    | LIVE SEPOLIA RESULTS - written to: outputs
 2026-07-17 17:43:48,106 | INFO    | ============================================================================
 2026-07-17 17:43:48,106 | INFO    | Wall-clock time         : 31.8 min
 2026-07-17 17:43:48,107 | INFO    | Contract address        : 0xC71AA34BFd3052C1229C7520404d8aD1CAfdbD60
@@ -216,7 +216,7 @@
 2026-07-17 17:43:48,117 | INFO    | Effect sizes:
 2026-07-17 17:43:48,117 | INFO    |   chainguard_vs_hashchain          d=2.15  t=15.18  dof=99.0
 2026-07-17 17:43:48,118 | INFO    |   chainguard_vs_sqlite             d=2.14  t=15.15  dof=99.0
-2026-07-17 17:43:48,118 | INFO    | Artefacts written to: c:\Users\Admin\OneDrive\Documents\Chainguard BCCA2026 Conference Paper\outputs
+2026-07-17 17:43:48,118 | INFO    | Artefacts written to: outputs
 2026-07-17 17:43:48,120 | INFO    |   - 10 PDF figures + PNG twins
 2026-07-17 17:43:48,121 | INFO    |   - chainguard_results.xlsx   (11 worksheets)
 2026-07-17 17:43:48,121 | INFO    |   - chainguard_summary.txt
