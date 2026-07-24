@@ -873,32 +873,47 @@ LINESTYLE_CYCLE = ["-", "--", "-.", ":"]
 HATCH_CYCLE     = ["", "//", "\\\\", "xx", "..", "++"]
 
 def fig_architecture():
-    fig, ax = plt.subplots(figsize=(9, 4.2))
-    ax.set_xlim(0, 12); ax.set_ylim(0, 5); ax.axis("off")
-    boxes = [
-        (0.5,  "LLM Inference\n(GPT-2 124M)", "Generate response\nto prompt"),
-        (4.0,  "Phase 1 - Commit",            "Canonical JSON\nSHA-256 → on-chain"),
-        (7.5,  "Phase 2 - Store",             "IPFS CIDv0\nbase58(SHA-256)"),
-        (11.0, "Phase 3 - Verify",            "Re-fetch CID\nRecompute hash"),
-    ]
-    for x, title, sub in boxes:
-        ax.add_patch(plt.Rectangle((x - 1.1, 1.6), 2.2, 1.8,
-                                   facecolor="#dddddd", edgecolor="black",
-                                   linewidth=1.4, hatch=HATCH_CYCLE[1]))
-        ax.text(x, 2.9, title, ha="center", va="center",
-                fontsize=10, fontweight="bold")
-        ax.text(x, 2.0, sub, ha="center", va="center", fontsize=8.5)
-    for x in (1.6, 5.1, 8.6):
-        ax.annotate("", xy=(x + 1.4, 2.5), xytext=(x, 2.5),
-                    arrowprops=dict(arrowstyle="->", lw=1.4, color="black"))
-    ax.text(6.0, 4.4,
-            "ChainGuard three-phase pipeline - anchored to Ethereum, "
-            "payloads on IPFS",
-            ha="center", fontsize=11, fontweight="bold")
-    ax.text(6.0, 0.6,
-            "Auditor-side verify: fetch H_chain  →  retrieve CID  "
-            "→  recompute SHA-256  →  assert equal",
-            ha="center", fontsize=9, style="italic")
+    # Mirrors Fig. 1 of the camera-ready paper: a branched per-record audit
+    # pipeline in which the Ethereum anchor and off-chain storage sit on
+    # separate paths that reconverge at the verification stage.
+    fig, ax = plt.subplots(figsize=(10, 5.6))
+    ax.set_xlim(0, 10); ax.set_ylim(0, 5.6); ax.axis("off")
+
+    def box(cx, cy, w, h, title, sub, dashed=False):
+        ax.add_patch(plt.Rectangle(
+            (cx - w / 2, cy - h / 2), w, h,
+            facecolor="white", edgecolor="black", linewidth=1.2,
+            linestyle="--" if dashed else "-"))
+        ax.text(cx, cy + h / 2 - 0.28, title, ha="center", va="center",
+                fontsize=9.5, fontweight="bold")
+        ax.text(cx, cy - 0.18, sub, ha="center", va="center", fontsize=8.5)
+
+    box(1.2, 3.1, 1.9, 1.1, "LLM Inference",
+        "GPT-2 (124M)\nPrompt to Response")
+    box(4.2, 3.1, 2.0, 1.1, "Canonicalise & Hash",
+        "Canonical JSON\nSHA-256 fingerprint")
+    box(6.9, 4.7, 2.0, 1.0, "Ethereum Anchor",
+        "32-byte hash\n+ uint256 timestamp")
+    box(6.9, 1.5, 2.0, 1.1, "Off-chain Storage",
+        "Canonical payload\nCID (retrieval handle)")
+    box(9.0, 3.1, 1.9, 1.5, "Verification",
+        "Fetch on-chain digest\nRetrieve payload via CID\n"
+        "Recompute SHA-256\nCompare digests")
+    box(3.5, 0.9, 3.2, 1.4, "Independent verification path",
+        "SHA-256(payload) recorded on Ethereum\n=\n"
+        "SHA-256(payload) recomputed after retrieval", dashed=True)
+
+    arrow = dict(arrowstyle="->", lw=1.2, color="black")
+    dashed = dict(arrowstyle="->", lw=1.0, color="black", linestyle="--")
+    ax.annotate("", xy=(3.2, 3.1), xytext=(2.15, 3.1), arrowprops=arrow)
+    ax.annotate("", xy=(5.9, 4.55), xytext=(5.2, 3.5), arrowprops=arrow)
+    ax.annotate("", xy=(5.9, 1.7), xytext=(5.2, 2.7), arrowprops=arrow)
+    ax.annotate("", xy=(8.6, 3.9), xytext=(7.9, 4.6), arrowprops=dashed)
+    ax.annotate("", xy=(8.6, 2.4), xytext=(7.9, 1.6), arrowprops=dashed)
+    ax.text(5.4, 4.25, "commit hash", fontsize=8, rotation=38,
+            ha="center", va="center")
+    ax.text(5.4, 1.95, "store payload & record CID", fontsize=8,
+            rotation=-38, ha="center", va="center")
     _save(fig, FIGS / "fig1_architecture.png")
 
 def fig_tdr_heatmap(tdr_pct, systems, attacks):
@@ -998,7 +1013,7 @@ def fig_gas_timeseries(records):
     ax.set_title("Gas usage across 100 commitRecord calls (live Sepolia)")
     ax.legend(loc="upper right")
     _style(ax)
-    _save(fig, FIGS / "fig6_gas_timeseries.png")
+    _save(fig, FIGS / "fig7_gas_timeseries.png")
 
 def fig_confirm_timeseries(records):
     fig, ax = plt.subplots(figsize=(8, 4.5))
@@ -1009,7 +1024,7 @@ def fig_confirm_timeseries(records):
     ax.set_xlabel("Record index"); ax.set_ylabel("t_confirm (seconds)")
     ax.set_title("Block-confirmation time per record (live Sepolia)")
     _style(ax)
-    _save(fig, FIGS / "fig7_confirm_timeseries.png")
+    _save(fig, FIGS / "fig6_confirm_timeseries.png")
 
 def fig_l2_cost_comparison(l2):
     fig, ax = plt.subplots(figsize=(9, 5))

@@ -49,11 +49,12 @@ The camera-ready run is archived under `results/`:
 - `chainguard_summary.txt`: full results summary
 - `chainguard_results.xlsx`: multi-sheet workbook (TDR, latency, gas, L2 costs, statistics)
 - `experiment.log`: complete run log
-- `figures/`: all paper figures (PDF and PNG), numbered to match the paper:
-  `fig1` architecture, `fig2` TDR heatmap, `fig3` per-attack detection bars,
-  `fig4` latency decomposition, `fig5` latency CDF, `fig6` gas time series,
-  `fig7` confirmation-time series, `fig8` L1 vs L2 cost, `fig9` overhead
-  distribution, `fig10` effect-size forest plot
+- `figures/`: `fig1` through `fig8` correspond one-to-one to Figures 1-8 of
+  the paper (PDF and PNG): `fig1` audit-pipeline architecture, `fig2` TDR
+  heatmap, `fig3` per-attack detection bars, `fig4` latency decomposition,
+  `fig5` latency CDF, `fig6` confirmation-time series, `fig7` gas time
+  series, `fig8` L1 vs L2 cost. `fig9` (overhead distribution) and `fig10`
+  (effect-size forest plot) are supplementary analyses not shown in the paper.
 - `data/`: raw records, checkpoints, verification cache, and the local IPFS store
 
 ## Determinism
